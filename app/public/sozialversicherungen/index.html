@@ -76,7 +76,7 @@
     .print-note{font-size:14px;color:var(--muted)}
     @media (max-width:720px){main{padding-inline:14px}.detail-header{align-items:flex-start}.quiz-top{display:block}}
     @media print{nav,.control-btn,footer{display:none}.card{box-shadow:none}section{display:block!important}body{background:#fff}.icon-badge{background:#fff}}
-  </style>
+  .calc-step{padding:16px 0;border-bottom:1px solid var(--line)}.calc-step h4{margin:0 0 8px;font-size:17px}.calc-step p{margin:6px 0}.formula{display:block;background:#e8eff5;border-left:3px solid var(--brand);padding:12px 14px;margin:12px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.calc-total{margin-top:18px;padding:16px;background:#e5edf5;border:1px solid var(--line);border-radius:8px;font-size:18px}.feedback{white-space:pre-line}.review p{white-space:pre-line}</style>
 </head>
 <body>
 <header>
@@ -257,9 +257,9 @@ const baseQuestions = [
   ["Eine ältere Person benötigt Hilfe im Alltag. Worauf wird für Leistungen der Pflegeversicherung besonders geschaut?", ["Pflegegrad","Steuerklasse","Schulabschluss"], 0, "Für Leistungen der Pflegeversicherung ist der festgestellte Pflegegrad wichtig."],
   ["Welche Aussage zur Selbstverwaltung ist richtig?", ["Die Träger erfüllen gesetzliche Aufgaben eigenständig","Jeder Versicherte entscheidet allein über Leistungen","Nur das Finanzamt verwaltet die Sozialversicherung"], 0, "Selbstverwaltung bedeutet eigenständige Aufgabenwahrnehmung im gesetzlichen Rahmen."],
   ["Welche Versicherung ist für Weiterbildung und Vermittlung bei Arbeitslosigkeit wichtig?", ["Arbeitslosenversicherung","Rentenversicherung","Pflegeversicherung"], 0, "Beratung, Vermittlung und Weiterbildung gehören zur Arbeitslosenversicherung."],
-  ["Wie hoch ist bei 3.000 € Brutto und 17,5 % Gesamtbeitrag der Krankenversicherung der Gesamtbeitrag?", ["525 €","300 €","262,50 €"], 0, "3.000 € × 17,5 % = 525 € Gesamtbeitrag."],
-  ["Wie hoch ist bei hälftiger Aufteilung der Arbeitnehmeranteil aus 525 € Gesamtbeitrag?", ["175 €","262,50 €","525 €"], 1, "Die Hälfte von 525 € sind 262,50 €."],
-  ["Welche Bemessungsgrundlage gilt im Beispiel bei 7.200 € Brutto für die Krankenversicherung?", ["7.200 €","5.812,50 €","6.450 €"], 1, "Aufgrund der BBG werden nur 5.812,50 € berücksichtigt."],
+  ["Wie hoch ist bei 3.000 € Brutto und 17,5 % Gesamtbeitrag der Krankenversicherung der Gesamtbeitrag?", ["525 €","300 €","262,50 €"], 0, "1. Beitragssatz umwandeln: 17,5 ÷ 100 = 0,175.\n2. Brutto × Beitragssatz: 3.000 € × 0,175 = 525 €.\n3. Gesamtbeitrag: 525 € monatlich."],
+  ["Wie hoch ist bei hälftiger Aufteilung der Arbeitnehmeranteil aus 525 € Gesamtbeitrag?", ["175 €","262,50 €","525 €"], 1, "1. Gesamtbeitrag: 525 €.\n2. Arbeitgeber und Arbeitnehmer tragen im Beispiel jeweils 50 %.\n3. 525 € ÷ 2 = 262,50 € pro Person."],
+  ["Welche Bemessungsgrundlage gilt im Beispiel bei 7.200 € Brutto für die Krankenversicherung?", ["7.200 €","5.812,50 €","6.450 €"], 1, "1. Brutto: 7.200 €.\n2. BBG: 5.812,50 €.\n3. 7.200 € liegt über 5.812,50 €.\n4. Daher beträgt die Bemessungsgrundlage 5.812,50 €.\nDer überschüssige Betrag von 1.387,50 € bleibt bei dieser Beitragsberechnung unberücksichtigt."],
   ["Welche Versicherung kann eine Erwerbsminderungsrente leisten?", ["Rentenversicherung","Krankenversicherung","Arbeitslosenversicherung"], 0, "Die Erwerbsminderungsrente ist eine Leistung der Rentenversicherung."],
   ["Was gehört typischerweise nicht zur Krankenversicherung?", ["Arzneimittel","Krankenhausbehandlung","Unfallrente"], 2, "Eine Unfallrente gehört zur Unfallversicherung."],
   ["Welche Versicherung wurde 1883 eingeführt?", ["Krankenversicherung","Rentenversicherung","Arbeitslosenversicherung"], 0, "Die gesetzliche Krankenversicherung wurde 1883 eingeführt."],
@@ -362,15 +362,24 @@ function calc(){
   const gesamt = beitragspflichtig * 0.175;
   const haelfte = gesamt / 2;
   $('result').innerHTML = `
-    <p><strong>Beitragspflichtiges Einkommen:</strong> ${money(beitragspflichtig)}</p>
-    <p><strong>Gesamtbeitrag Krankenversicherung:</strong> ${money(gesamt)}</p>
-    <p><strong>Arbeitnehmeranteil:</strong> ${money(haelfte)}</p>
-    <p><strong>Arbeitgeberanteil:</strong> ${money(haelfte)}</p>
-    <div class="legend">
-      <span>BBG: 5.812,50 €</span>
-      <span>Gesamtbeitragssatz: 17,5 %</span>
-      <span>hälftige Verteilung im Beispiel</span>
-    </div>`;
+    <h3>Rechenweg Schritt für Schritt</h3>
+    <div class="calc-step"><h4>1. Beitragspflichtiges Einkommen bestimmen</h4>
+    <p>Monatsbrutto: ${money(salary)} · Beitragsbemessungsgrenze: ${money(bbg)}</p>
+    <p>${salary>bbg?'Das Brutto liegt über der Grenze. Deshalb rechnen wir nur mit der BBG.':'Das Brutto liegt nicht über der Grenze. Deshalb rechnen wir mit dem gesamten Brutto.'}</p>
+    <strong class="formula">Bemessungsgrundlage = ${money(beitragspflichtig)}</strong></div>
+    <div class="calc-step"><h4>2. Beitragssatz berechnen</h4>
+    <p>Allgemeiner Beitragssatz + beispielhafter Zusatzbeitrag</p>
+    <strong class="formula">14,6 % + 2,9 % = 17,5 %</strong>
+    <p>Prozent in Dezimalzahl umwandeln: 17,5 ÷ 100 = 0,175.</p></div>
+    <div class="calc-step"><h4>3. Gesamtbeitrag berechnen</h4>
+    <p>Bemessungsgrundlage × Beitragssatz ÷ 100</p>
+    <strong class="formula">${money(beitragspflichtig)} × 17,5 ÷ 100 ≈ ${money(gesamt)}</strong></div>
+    <div class="calc-step"><h4>4. Arbeitnehmer- und Arbeitgeberanteil berechnen</h4>
+    <p>Im Beispiel tragen beide jeweils die Hälfte. Der anteilige Beitragssatz beträgt 17,5 % ÷ 2 = 8,75 %.</p>
+    <strong class="formula">${money(beitragspflichtig)} × 8,75 ÷ 100 ≈ ${money(haelfte)}</strong>
+    <p>Alternativ: ungerundeten Gesamtbeitrag durch 2 teilen.</p></div>
+    <div class="calc-total"><strong>Arbeitnehmeranteil: ${money(haelfte)} monatlich</strong><br>Arbeitgeberanteil: ${money(haelfte)} monatlich</div>
+    <p class="muted">Die Zwischenwerte werden erst bei der Ausgabe gerundet. Bei separat gerundeten Anteilen sind Abweichungen von einem Cent möglich.</p>`;
 }
 calc();
 
