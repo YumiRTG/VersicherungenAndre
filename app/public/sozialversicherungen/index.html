@@ -124,7 +124,7 @@
 
   <section id="quiz">
     <h2>Prüfungstraining</h2>
-    <p class="section-intro">Trainiere Grundlagen, Versicherungsfälle und Rechenaufgaben. Nach jeder Antwort erhältst du sofort eine Erklärung.</p>
+    <p class="section-intro">Trainiere mit 82 Fragen nach dem Arbeitsblatt vom September 2026: Grundlagen, Versicherungsfälle, Arbeitslosengeld, Beitragsrechnung, Generationenvertrag sowie ergänzend private Versicherungen, Sozialgericht und Handwerk. Nach jeder Antwort erhältst du eine Erklärung.</p>
     <div class="card">
       <div class="quiz-top">
         <div>
@@ -133,7 +133,7 @@
             <option value="10">10 Fragen</option>
             <option value="20" selected>20 Fragen</option>
             <option value="35">35 Fragen</option>
-            <option value="50">50 Fragen</option>
+            <option value="50">50 Fragen</option><option value="82">Alle 82 Fragen</option>
           </select>
         </div>
         <div>
@@ -231,57 +231,826 @@ const terms = [
 ];
 
 const baseQuestions = [
-  ["Welche Versicherung ist bei einer normalen Krankheit vorrangig zuständig?", ["Krankenversicherung","Unfallversicherung","Pflegeversicherung"], 0, "Bei Krankheit ist grundsätzlich die Krankenversicherung zuständig."],
-  ["Welche Versicherung wird allein vom Arbeitgeber finanziert?", ["Rentenversicherung","Unfallversicherung","Arbeitslosenversicherung"], 1, "Die gesetzliche Unfallversicherung ist der wichtige Sonderfall: Sie wird vom Arbeitgeber finanziert."],
-  ["Wer ist Träger der Rentenversicherung?", ["Pflegekassen","Deutsche Rentenversicherung","Krankenkassen"], 1, "Träger ist die Deutsche Rentenversicherung."],
-  ["Ein Azubi verunglückt auf dem direkten Weg zur Arbeit. Welche Versicherung ist zuständig?", ["Unfallversicherung","Krankenversicherung","Arbeitslosenversicherung"], 0, "Ein Unfall auf dem direkten Arbeitsweg ist ein Wegeunfall und gehört zur Unfallversicherung."],
-  ["Welche Leistung gehört typischerweise zur Arbeitslosenversicherung?", ["Kurzarbeitergeld","Pflegegeld","Arzneimittel"], 0, "Kurzarbeitergeld gehört zur Arbeitslosenversicherung."],
-  ["Was bedeutet Beitragsbemessungsgrenze?", ["Einkommensgrenze für die Beitragsberechnung","Höchstalter für Rente","Pflegegradgrenze"], 0, "Nur Einkommen bis zur BBG wird für den Beitrag berücksichtigt."],
-  ["Was beschreibt der Generationenvertrag?", ["Nur private Altersvorsorge","Die Finanzierung laufender Renten durch laufende Beiträge der Erwerbstätigen","Die Finanzierung der Pflegeversicherung"], 1, "Der Generationenvertrag beschreibt das Umlageverfahren in der Rentenversicherung."],
-  ["Welche Versicherung wurde 1995 eingeführt?", ["Pflegeversicherung","Arbeitslosenversicherung","Rentenversicherung"], 0, "Die Pflegeversicherung gibt es seit 1995."],
-  ["Welche Aussage zu Arbeitslosengeld und Grundsicherung ist richtig?", ["Beides ist dasselbe","Arbeitslosengeld ist eine Versicherungsleistung, Grundsicherung ist steuerfinanziert und bedarfsabhängig","Beides wird aus Rentenbeiträgen bezahlt"], 1, "Arbeitslosengeld und Grundsicherung unterscheiden sich bei Finanzierung und Voraussetzungen."],
-  ["Welche Versicherung kann eine Waisenrente leisten?", ["Rentenversicherung","Pflegeversicherung","Krankenversicherung"], 0, "Waisenrenten gehören zur gesetzlichen Rentenversicherung."],
-  ["Welche Versicherung hilft bei Pflegebedürftigkeit?", ["Pflegeversicherung","Arbeitslosenversicherung","Unfallversicherung"], 0, "Pflegebedürftigkeit gehört zur Pflegeversicherung."],
-  ["Welche Versicherung schützt bei einer anerkannten Berufskrankheit?", ["Krankenversicherung","Unfallversicherung","Rentenversicherung"], 1, "Anerkannte Berufskrankheiten gehören zur gesetzlichen Unfallversicherung."],
-  ["Wann kommt Krankengeld typischerweise in Betracht?", ["Nach der Entgeltfortzahlung bei längerer Arbeitsunfähigkeit","Immer sofort ab dem ersten Krankheitstag","Erst nach einem Jahr"], 0, "Krankengeld kann nach der Entgeltfortzahlung des Arbeitgebers folgen."],
-  ["Was ist ein Rechtsanspruch?", ["Eine freiwillige Leistung ohne Regeln","Ein gesetzlich begründeter Anspruch bei erfüllten Voraussetzungen","Ein privater Vertrag mit der Krankenkasse"], 1, "Wer die Voraussetzungen erfüllt, kann die Leistung verlangen."],
-  ["Welche Aussage zur Pflegeversicherung ist richtig?", ["Sie deckt immer alle Kosten vollständig","Sie ist eine Teilabsicherung","Sie wird nur vom Arbeitgeber finanziert"], 1, "Die Pflegeversicherung ist nur eine Teilabsicherung."],
-  ["Wer ist Träger der Krankenversicherung?", ["Krankenkassen","Pflegekassen","Bundesagentur für Arbeit"], 0, "Träger sind die Krankenkassen."],
-  ["Wer ist Träger der Arbeitslosenversicherung?", ["Deutsche Rentenversicherung","Bundesagentur für Arbeit","Berufsgenossenschaften"], 1, "Träger ist die Bundesagentur für Arbeit."],
-  ["Was bedeutet Solidaritätsprinzip?", ["Alle erhalten exakt das zurück, was sie einzahlen","Beiträge richten sich vor allem nach dem Einkommen, Leistungen nach gesetzlichen Regeln und Bedarf","Nur Arbeitgeber zahlen ein"], 1, "Das Solidaritätsprinzip ist ein Grundgedanke der Sozialversicherung."],
-  ["Eine Person erreicht das Rentenalter. Welche Versicherung ist zuständig?", ["Rentenversicherung","Pflegeversicherung","Krankenversicherung"], 0, "Für die Altersrente ist die Rentenversicherung zuständig."],
-  ["Was ist Bruttolohn?", ["Auszahlungsbetrag nach Abzügen","Verdienst vor Abzügen","Nur die Steuerlast"], 1, "Brutto ist der Verdienst vor Abzügen."],
-  ["Welche Versicherung ist bei einer privaten Sportverletzung in erster Linie relevant?", ["Krankenversicherung","Unfallversicherung des Betriebs","Arbeitslosenversicherung"], 0, "Private Freizeitunfälle fallen nicht unter die gesetzliche Unfallversicherung des Betriebs."],
-  ["Welche Einrichtung ist typischer Träger der Unfallversicherung?", ["Berufsgenossenschaft","Jobcenter","Krankenkasse"], 0, "Berufsgenossenschaften und Unfallkassen tragen die Unfallversicherung."],
-  ["Welche Leistung gehört nicht zur Pflegeversicherung?", ["Pflegegeld","Pflegesachleistungen","Kurzarbeitergeld"], 2, "Kurzarbeitergeld gehört zur Arbeitslosenversicherung."],
-  ["Eine ältere Person benötigt Hilfe im Alltag. Worauf wird für Leistungen der Pflegeversicherung besonders geschaut?", ["Pflegegrad","Steuerklasse","Schulabschluss"], 0, "Für Leistungen der Pflegeversicherung ist der festgestellte Pflegegrad wichtig."],
-  ["Welche Aussage zur Selbstverwaltung ist richtig?", ["Die Träger erfüllen gesetzliche Aufgaben eigenständig","Jeder Versicherte entscheidet allein über Leistungen","Nur das Finanzamt verwaltet die Sozialversicherung"], 0, "Selbstverwaltung bedeutet eigenständige Aufgabenwahrnehmung im gesetzlichen Rahmen."],
-  ["Welche Versicherung ist für Weiterbildung und Vermittlung bei Arbeitslosigkeit wichtig?", ["Arbeitslosenversicherung","Rentenversicherung","Pflegeversicherung"], 0, "Beratung, Vermittlung und Weiterbildung gehören zur Arbeitslosenversicherung."],
-  ["Wie hoch ist bei 3.000 € Brutto und 17,5 % Gesamtbeitrag der Krankenversicherung der Gesamtbeitrag?", ["525 €","300 €","262,50 €"], 0, "1. Beitragssatz umwandeln: 17,5 ÷ 100 = 0,175.\n2. Brutto × Beitragssatz: 3.000 € × 0,175 = 525 €.\n3. Gesamtbeitrag: 525 € monatlich."],
-  ["Wie hoch ist bei hälftiger Aufteilung der Arbeitnehmeranteil aus 525 € Gesamtbeitrag?", ["175 €","262,50 €","525 €"], 1, "1. Gesamtbeitrag: 525 €.\n2. Arbeitgeber und Arbeitnehmer tragen im Beispiel jeweils 50 %.\n3. 525 € ÷ 2 = 262,50 € pro Person."],
-  ["Welche Bemessungsgrundlage gilt im Beispiel bei 7.200 € Brutto für die Krankenversicherung?", ["7.200 €","5.812,50 €","6.450 €"], 1, "1. Brutto: 7.200 €.\n2. BBG: 5.812,50 €.\n3. 7.200 € liegt über 5.812,50 €.\n4. Daher beträgt die Bemessungsgrundlage 5.812,50 €.\nDer überschüssige Betrag von 1.387,50 € bleibt bei dieser Beitragsberechnung unberücksichtigt."],
-  ["Welche Versicherung kann eine Erwerbsminderungsrente leisten?", ["Rentenversicherung","Krankenversicherung","Arbeitslosenversicherung"], 0, "Die Erwerbsminderungsrente ist eine Leistung der Rentenversicherung."],
-  ["Was gehört typischerweise nicht zur Krankenversicherung?", ["Arzneimittel","Krankenhausbehandlung","Unfallrente"], 2, "Eine Unfallrente gehört zur Unfallversicherung."],
-  ["Welche Versicherung wurde 1883 eingeführt?", ["Krankenversicherung","Rentenversicherung","Arbeitslosenversicherung"], 0, "Die gesetzliche Krankenversicherung wurde 1883 eingeführt."],
-  ["Welche Versicherung wurde 1927 eingeführt?", ["Arbeitslosenversicherung","Pflegeversicherung","Unfallversicherung"], 0, "Die Arbeitslosenversicherung entstand 1927."],
-  ["Welche Versicherung wurde 1889 eingeführt?", ["Rentenversicherung","Krankenversicherung","Pflegeversicherung"], 0, "Die Rentenversicherung entstand 1889."],
-  ["Welche Versicherung wurde 1884 eingeführt?", ["Unfallversicherung","Krankenversicherung","Rentenversicherung"], 0, "Die Unfallversicherung folgte 1884."],
-  ["Eine MFA wird im Krankenhaus behandelt. Welche Versicherung übernimmt in der Regel die Behandlungskosten?", ["Krankenversicherung","Arbeitslosenversicherung","Pflegeversicherung"], 0, "Bei einer normalen Erkrankung übernimmt die Krankenversicherung die Behandlungskosten."],
-  ["Welche Leistung kann Hinterbliebene nach dem Tod eines versicherten Ehepartners absichern?", ["Pflegegeld","Witwen- oder Witwerrente","Kurzarbeitergeld"], 1, "Hinterbliebenenrenten sind Leistungen der Rentenversicherung."],
-  ["Welche Versicherung dient dem Schutz auf dem direkten Weg zur Arbeit?", ["Unfallversicherung","Krankenversicherung","Pflegeversicherung"], 0, "Der direkte Arbeitsweg ist in der gesetzlichen Unfallversicherung versichert."],
-  ["Was unterscheidet Versicherungspflichtgrenze und Beitragsbemessungsgrenze?", ["Beides ist identisch","Die Versicherungspflichtgrenze betrifft die Pflichtmitgliedschaft, die BBG die Beitragsberechnung","Die BBG gilt nur für die Pflegeversicherung"], 1, "Die JAEG betrifft die Versicherungspflicht, die BBG die Beitragsberechnung."],
-  ["Welche Versicherung finanziert unter anderem Reha und Altersrente?", ["Rentenversicherung","Arbeitslosenversicherung","Pflegeversicherung"], 0, "Reha und Altersrente gehören zur Rentenversicherung."],
-  ["Welche Versicherung unterstützt professionelle häusliche Pflege mit Pflegesachleistungen?", ["Pflegeversicherung","Krankenversicherung","Unfallversicherung"], 0, "Pflegesachleistungen gehören zur Pflegeversicherung."],
-  ["Welche Versicherung kann Verletztengeld zahlen?", ["Unfallversicherung","Arbeitslosenversicherung","Krankenversicherung"], 0, "Verletztengeld gehört zur Unfallversicherung."],
-  ["Welche Versicherung schützt vor dem Risiko der Arbeitslosigkeit?", ["Arbeitslosenversicherung","Rentenversicherung","Pflegeversicherung"], 0, "Sie soll Einkommensausfall bei Arbeitslosigkeit abfedern."],
-  ["Welche Versicherung ist keine Leistung für private Haushaltsunfälle?", ["Unfallversicherung des Betriebs","Krankenversicherung","—"], 0, "Private Haushaltsunfälle sind keine Fälle der betrieblichen Unfallversicherung."],
-  ["Wie viele Zweige der Sozialversicherung gibt es?", ["Drei","Fünf","Sieben"], 1, "Die gesetzliche Sozialversicherung besteht aus fünf Zweigen."],
-  ["Welche Aussage zu Leistungen ist richtig?", ["Leistungen hängen nie vom Gesetz ab","Leistungen richten sich nach gesetzlichen Voraussetzungen","Es gibt immer dieselbe Leistung für alle"], 1, "Leistungen setzen die jeweiligen gesetzlichen Voraussetzungen voraus."],
-  ["Was gehört typischerweise zur Prävention in der Unfallversicherung?", ["Verhütung von Arbeitsunfällen","Auszahlung von Steuerrückerstattungen","Festlegung von Pflegegraden"], 0, "Die Unfallversicherung soll Arbeitsunfälle und Berufskrankheiten möglichst verhindern."],
-  ["Welche Versicherung kann eine Familienversicherung anbieten?", ["Krankenversicherung","Arbeitslosenversicherung","Rentenversicherung"], 0, "Die beitragsfreie Familienversicherung ist ein Merkmal der gesetzlichen Krankenversicherung."],
-  ["Was ist die Bundesagentur für Arbeit?", ["Ein Träger der Arbeitslosenversicherung","Eine Pflegekasse","Eine Berufsgenossenschaft"], 0, "Die Bundesagentur für Arbeit ist der Träger der Arbeitslosenversicherung."],
-  ["Welche Aussage trifft auf die Sozialversicherung insgesamt zu?", ["Sie schützt vor typischen Lebensrisiken","Sie ist nur für Beamte da","Sie besteht nur aus privater Vorsorge"], 0, "Sie soll Menschen vor wirtschaftlichen Folgen typischer Lebensrisiken schützen."],
-  ["Welche Versicherung ist für häusliche und stationäre Pflegeleistungen wichtig?", ["Pflegeversicherung","Rentenversicherung","Arbeitslosenversicherung"], 0, "Leistungen der häuslichen und stationären Pflege gehören zur Pflegeversicherung."]
+  [
+    "Welche Versicherung ist bei einer normalen Krankheit vorrangig zuständig?",
+    [
+      "Krankenversicherung",
+      "Unfallversicherung",
+      "Pflegeversicherung"
+    ],
+    0,
+    "Bei Krankheit ist grundsätzlich die Krankenversicherung zuständig."
+  ],
+  [
+    "Welche Versicherung wird allein vom Arbeitgeber finanziert?",
+    [
+      "Rentenversicherung",
+      "Unfallversicherung",
+      "Arbeitslosenversicherung"
+    ],
+    1,
+    "Die gesetzliche Unfallversicherung ist der wichtige Sonderfall: Sie wird vom Arbeitgeber finanziert."
+  ],
+  [
+    "Wer ist Träger der Rentenversicherung?",
+    [
+      "Pflegekassen",
+      "Deutsche Rentenversicherung",
+      "Krankenkassen"
+    ],
+    1,
+    "Träger ist die Deutsche Rentenversicherung."
+  ],
+  [
+    "Ein Azubi verunglückt auf dem direkten Weg zur Arbeit. Welche Versicherung ist zuständig?",
+    [
+      "Unfallversicherung",
+      "Krankenversicherung",
+      "Arbeitslosenversicherung"
+    ],
+    0,
+    "Ein Unfall auf dem direkten Arbeitsweg ist ein Wegeunfall und gehört zur Unfallversicherung."
+  ],
+  [
+    "Welche Leistung gehört typischerweise zur Arbeitslosenversicherung?",
+    [
+      "Kurzarbeitergeld",
+      "Pflegegeld",
+      "Arzneimittel"
+    ],
+    0,
+    "Kurzarbeitergeld gehört zur Arbeitslosenversicherung."
+  ],
+  [
+    "Was bedeutet Beitragsbemessungsgrenze?",
+    [
+      "Einkommensgrenze für die Beitragsberechnung",
+      "Höchstalter für Rente",
+      "Pflegegradgrenze"
+    ],
+    0,
+    "Nur Einkommen bis zur BBG wird für den Beitrag berücksichtigt."
+  ],
+  [
+    "Was beschreibt der Generationenvertrag?",
+    [
+      "Nur private Altersvorsorge",
+      "Die Finanzierung laufender Renten durch laufende Beiträge der Erwerbstätigen",
+      "Die Finanzierung der Pflegeversicherung"
+    ],
+    1,
+    "Der Generationenvertrag beschreibt das Umlageverfahren in der Rentenversicherung."
+  ],
+  [
+    "Welche Versicherung wurde 1995 eingeführt?",
+    [
+      "Pflegeversicherung",
+      "Arbeitslosenversicherung",
+      "Rentenversicherung"
+    ],
+    0,
+    "Die Pflegeversicherung gibt es seit 1995."
+  ],
+  [
+    "Welche Aussage zu Arbeitslosengeld und Grundsicherung ist richtig?",
+    [
+      "Beides ist dasselbe",
+      "Arbeitslosengeld ist eine Versicherungsleistung, Grundsicherung ist steuerfinanziert und bedarfsabhängig",
+      "Beides wird aus Rentenbeiträgen bezahlt"
+    ],
+    1,
+    "Arbeitslosengeld und Grundsicherung unterscheiden sich bei Finanzierung und Voraussetzungen."
+  ],
+  [
+    "Welche Versicherung kann eine Waisenrente leisten?",
+    [
+      "Rentenversicherung",
+      "Pflegeversicherung",
+      "Krankenversicherung"
+    ],
+    0,
+    "Waisenrenten gehören zur gesetzlichen Rentenversicherung."
+  ],
+  [
+    "Welche Versicherung hilft bei Pflegebedürftigkeit?",
+    [
+      "Pflegeversicherung",
+      "Arbeitslosenversicherung",
+      "Unfallversicherung"
+    ],
+    0,
+    "Pflegebedürftigkeit gehört zur Pflegeversicherung."
+  ],
+  [
+    "Welche Versicherung schützt bei einer anerkannten Berufskrankheit?",
+    [
+      "Krankenversicherung",
+      "Unfallversicherung",
+      "Rentenversicherung"
+    ],
+    1,
+    "Anerkannte Berufskrankheiten gehören zur gesetzlichen Unfallversicherung."
+  ],
+  [
+    "Wann kommt Krankengeld typischerweise in Betracht?",
+    [
+      "Nach der Entgeltfortzahlung bei längerer Arbeitsunfähigkeit",
+      "Immer sofort ab dem ersten Krankheitstag",
+      "Erst nach einem Jahr"
+    ],
+    0,
+    "Krankengeld kann nach der Entgeltfortzahlung des Arbeitgebers folgen."
+  ],
+  [
+    "Was ist ein Rechtsanspruch?",
+    [
+      "Eine freiwillige Leistung ohne Regeln",
+      "Ein gesetzlich begründeter Anspruch bei erfüllten Voraussetzungen",
+      "Ein privater Vertrag mit der Krankenkasse"
+    ],
+    1,
+    "Wer die Voraussetzungen erfüllt, kann die Leistung verlangen."
+  ],
+  [
+    "Welche Aussage zur Pflegeversicherung ist richtig?",
+    [
+      "Sie deckt immer alle Kosten vollständig",
+      "Sie ist eine Teilabsicherung",
+      "Sie wird nur vom Arbeitgeber finanziert"
+    ],
+    1,
+    "Die Pflegeversicherung ist nur eine Teilabsicherung."
+  ],
+  [
+    "Wer ist Träger der Krankenversicherung?",
+    [
+      "Krankenkassen",
+      "Pflegekassen",
+      "Bundesagentur für Arbeit"
+    ],
+    0,
+    "Träger sind die Krankenkassen."
+  ],
+  [
+    "Wer ist Träger der Arbeitslosenversicherung?",
+    [
+      "Deutsche Rentenversicherung",
+      "Bundesagentur für Arbeit",
+      "Berufsgenossenschaften"
+    ],
+    1,
+    "Träger ist die Bundesagentur für Arbeit."
+  ],
+  [
+    "Was bedeutet Solidaritätsprinzip?",
+    [
+      "Alle erhalten exakt das zurück, was sie einzahlen",
+      "Beiträge richten sich vor allem nach dem Einkommen, Leistungen nach gesetzlichen Regeln und Bedarf",
+      "Nur Arbeitgeber zahlen ein"
+    ],
+    1,
+    "Das Solidaritätsprinzip ist ein Grundgedanke der Sozialversicherung."
+  ],
+  [
+    "Eine Person erreicht das Rentenalter. Welche Versicherung ist zuständig?",
+    [
+      "Rentenversicherung",
+      "Pflegeversicherung",
+      "Krankenversicherung"
+    ],
+    0,
+    "Für die Altersrente ist die Rentenversicherung zuständig."
+  ],
+  [
+    "Was ist Bruttolohn?",
+    [
+      "Auszahlungsbetrag nach Abzügen",
+      "Verdienst vor Abzügen",
+      "Nur die Steuerlast"
+    ],
+    1,
+    "Brutto ist der Verdienst vor Abzügen."
+  ],
+  [
+    "Welche Versicherung ist bei einer privaten Sportverletzung in erster Linie relevant?",
+    [
+      "Krankenversicherung",
+      "Unfallversicherung des Betriebs",
+      "Arbeitslosenversicherung"
+    ],
+    0,
+    "Private Freizeitunfälle fallen nicht unter die gesetzliche Unfallversicherung des Betriebs."
+  ],
+  [
+    "Welche Einrichtung ist typischer Träger der Unfallversicherung?",
+    [
+      "Berufsgenossenschaft",
+      "Jobcenter",
+      "Krankenkasse"
+    ],
+    0,
+    "Berufsgenossenschaften und Unfallkassen tragen die Unfallversicherung."
+  ],
+  [
+    "Welche Leistung gehört nicht zur Pflegeversicherung?",
+    [
+      "Pflegegeld",
+      "Pflegesachleistungen",
+      "Kurzarbeitergeld"
+    ],
+    2,
+    "Kurzarbeitergeld gehört zur Arbeitslosenversicherung."
+  ],
+  [
+    "Eine ältere Person benötigt Hilfe im Alltag. Worauf wird für Leistungen der Pflegeversicherung besonders geschaut?",
+    [
+      "Pflegegrad",
+      "Steuerklasse",
+      "Schulabschluss"
+    ],
+    0,
+    "Für Leistungen der Pflegeversicherung ist der festgestellte Pflegegrad wichtig."
+  ],
+  [
+    "Welche Aussage zur Selbstverwaltung ist richtig?",
+    [
+      "Die Träger erfüllen gesetzliche Aufgaben eigenständig",
+      "Jeder Versicherte entscheidet allein über Leistungen",
+      "Nur das Finanzamt verwaltet die Sozialversicherung"
+    ],
+    0,
+    "Selbstverwaltung bedeutet eigenständige Aufgabenwahrnehmung im gesetzlichen Rahmen."
+  ],
+  [
+    "Welche Versicherung ist für Weiterbildung und Vermittlung bei Arbeitslosigkeit wichtig?",
+    [
+      "Arbeitslosenversicherung",
+      "Rentenversicherung",
+      "Pflegeversicherung"
+    ],
+    0,
+    "Beratung, Vermittlung und Weiterbildung gehören zur Arbeitslosenversicherung."
+  ],
+  [
+    "Wie hoch ist bei 3.000 € Brutto und 17,5 % Gesamtbeitrag der Krankenversicherung der Gesamtbeitrag?",
+    [
+      "525 €",
+      "300 €",
+      "262,50 €"
+    ],
+    0,
+    "1. Beitragssatz umwandeln: 17,5 ÷ 100 = 0,175.\n2. Brutto × Beitragssatz: 3.000 € × 0,175 = 525 €.\n3. Gesamtbeitrag: 525 € monatlich."
+  ],
+  [
+    "Wie hoch ist bei hälftiger Aufteilung der Arbeitnehmeranteil aus 525 € Gesamtbeitrag?",
+    [
+      "175 €",
+      "262,50 €",
+      "525 €"
+    ],
+    1,
+    "1. Gesamtbeitrag: 525 €.\n2. Arbeitgeber und Arbeitnehmer tragen im Beispiel jeweils 50 %.\n3. 525 € ÷ 2 = 262,50 € pro Person."
+  ],
+  [
+    "Welche Bemessungsgrundlage gilt im Beispiel bei 7.200 € Brutto für die Krankenversicherung?",
+    [
+      "7.200 €",
+      "5.812,50 €",
+      "6.450 €"
+    ],
+    1,
+    "1. Brutto: 7.200 €.\n2. BBG: 5.812,50 €.\n3. 7.200 € liegt über 5.812,50 €.\n4. Daher beträgt die Bemessungsgrundlage 5.812,50 €.\nDer überschüssige Betrag von 1.387,50 € bleibt bei dieser Beitragsberechnung unberücksichtigt."
+  ],
+  [
+    "Welche Versicherung kann eine Erwerbsminderungsrente leisten?",
+    [
+      "Rentenversicherung",
+      "Krankenversicherung",
+      "Arbeitslosenversicherung"
+    ],
+    0,
+    "Die Erwerbsminderungsrente ist eine Leistung der Rentenversicherung."
+  ],
+  [
+    "Was gehört typischerweise nicht zur Krankenversicherung?",
+    [
+      "Arzneimittel",
+      "Krankenhausbehandlung",
+      "Unfallrente"
+    ],
+    2,
+    "Eine Unfallrente gehört zur Unfallversicherung."
+  ],
+  [
+    "Welche Versicherung wurde 1883 eingeführt?",
+    [
+      "Krankenversicherung",
+      "Rentenversicherung",
+      "Arbeitslosenversicherung"
+    ],
+    0,
+    "Die gesetzliche Krankenversicherung wurde 1883 eingeführt."
+  ],
+  [
+    "Welche Versicherung wurde 1927 eingeführt?",
+    [
+      "Arbeitslosenversicherung",
+      "Pflegeversicherung",
+      "Unfallversicherung"
+    ],
+    0,
+    "Die Arbeitslosenversicherung entstand 1927."
+  ],
+  [
+    "Welche Versicherung wurde 1889 eingeführt?",
+    [
+      "Rentenversicherung",
+      "Krankenversicherung",
+      "Pflegeversicherung"
+    ],
+    0,
+    "Die Rentenversicherung entstand 1889."
+  ],
+  [
+    "Welche Versicherung wurde 1884 eingeführt?",
+    [
+      "Unfallversicherung",
+      "Krankenversicherung",
+      "Rentenversicherung"
+    ],
+    0,
+    "Die Unfallversicherung folgte 1884."
+  ],
+  [
+    "Eine MFA wird im Krankenhaus behandelt. Welche Versicherung übernimmt in der Regel die Behandlungskosten?",
+    [
+      "Krankenversicherung",
+      "Arbeitslosenversicherung",
+      "Pflegeversicherung"
+    ],
+    0,
+    "Bei einer normalen Erkrankung übernimmt die Krankenversicherung die Behandlungskosten."
+  ],
+  [
+    "Welche Leistung kann Hinterbliebene nach dem Tod eines versicherten Ehepartners absichern?",
+    [
+      "Pflegegeld",
+      "Witwen- oder Witwerrente",
+      "Kurzarbeitergeld"
+    ],
+    1,
+    "Hinterbliebenenrenten sind Leistungen der Rentenversicherung."
+  ],
+  [
+    "Welche Versicherung dient dem Schutz auf dem direkten Weg zur Arbeit?",
+    [
+      "Unfallversicherung",
+      "Krankenversicherung",
+      "Pflegeversicherung"
+    ],
+    0,
+    "Der direkte Arbeitsweg ist in der gesetzlichen Unfallversicherung versichert."
+  ],
+  [
+    "Was unterscheidet Versicherungspflichtgrenze und Beitragsbemessungsgrenze?",
+    [
+      "Beides ist identisch",
+      "Die Versicherungspflichtgrenze betrifft die Pflichtmitgliedschaft, die BBG die Beitragsberechnung",
+      "Die BBG gilt nur für die Pflegeversicherung"
+    ],
+    1,
+    "Die JAEG betrifft die Versicherungspflicht, die BBG die Beitragsberechnung."
+  ],
+  [
+    "Welche Versicherung finanziert unter anderem Reha und Altersrente?",
+    [
+      "Rentenversicherung",
+      "Arbeitslosenversicherung",
+      "Pflegeversicherung"
+    ],
+    0,
+    "Reha und Altersrente gehören zur Rentenversicherung."
+  ],
+  [
+    "Welche Versicherung unterstützt professionelle häusliche Pflege mit Pflegesachleistungen?",
+    [
+      "Pflegeversicherung",
+      "Krankenversicherung",
+      "Unfallversicherung"
+    ],
+    0,
+    "Pflegesachleistungen gehören zur Pflegeversicherung."
+  ],
+  [
+    "Welche Versicherung kann Verletztengeld zahlen?",
+    [
+      "Unfallversicherung",
+      "Arbeitslosenversicherung",
+      "Krankenversicherung"
+    ],
+    0,
+    "Verletztengeld gehört zur Unfallversicherung."
+  ],
+  [
+    "Welche Versicherung schützt vor dem Risiko der Arbeitslosigkeit?",
+    [
+      "Arbeitslosenversicherung",
+      "Rentenversicherung",
+      "Pflegeversicherung"
+    ],
+    0,
+    "Sie soll Einkommensausfall bei Arbeitslosigkeit abfedern."
+  ],
+  [
+    "Welche Versicherung ist keine Leistung für private Haushaltsunfälle?",
+    [
+      "Unfallversicherung des Betriebs",
+      "Krankenversicherung",
+      "—"
+    ],
+    0,
+    "Private Haushaltsunfälle sind keine Fälle der betrieblichen Unfallversicherung."
+  ],
+  [
+    "Wie viele Zweige der Sozialversicherung gibt es?",
+    [
+      "Drei",
+      "Fünf",
+      "Sieben"
+    ],
+    1,
+    "Die gesetzliche Sozialversicherung besteht aus fünf Zweigen."
+  ],
+  [
+    "Welche Aussage zu Leistungen ist richtig?",
+    [
+      "Leistungen hängen nie vom Gesetz ab",
+      "Leistungen richten sich nach gesetzlichen Voraussetzungen",
+      "Es gibt immer dieselbe Leistung für alle"
+    ],
+    1,
+    "Leistungen setzen die jeweiligen gesetzlichen Voraussetzungen voraus."
+  ],
+  [
+    "Was gehört typischerweise zur Prävention in der Unfallversicherung?",
+    [
+      "Verhütung von Arbeitsunfällen",
+      "Auszahlung von Steuerrückerstattungen",
+      "Festlegung von Pflegegraden"
+    ],
+    0,
+    "Die Unfallversicherung soll Arbeitsunfälle und Berufskrankheiten möglichst verhindern."
+  ],
+  [
+    "Welche Versicherung kann eine Familienversicherung anbieten?",
+    [
+      "Krankenversicherung",
+      "Arbeitslosenversicherung",
+      "Rentenversicherung"
+    ],
+    0,
+    "Die beitragsfreie Familienversicherung ist ein Merkmal der gesetzlichen Krankenversicherung."
+  ],
+  [
+    "Was ist die Bundesagentur für Arbeit?",
+    [
+      "Ein Träger der Arbeitslosenversicherung",
+      "Eine Pflegekasse",
+      "Eine Berufsgenossenschaft"
+    ],
+    0,
+    "Die Bundesagentur für Arbeit ist der Träger der Arbeitslosenversicherung."
+  ],
+  [
+    "Welche Aussage trifft auf die Sozialversicherung insgesamt zu?",
+    [
+      "Sie schützt vor typischen Lebensrisiken",
+      "Sie ist nur für Beamte da",
+      "Sie besteht nur aus privater Vorsorge"
+    ],
+    0,
+    "Sie soll Menschen vor wirtschaftlichen Folgen typischer Lebensrisiken schützen."
+  ],
+  [
+    "Welche Versicherung ist für häusliche und stationäre Pflegeleistungen wichtig?",
+    [
+      "Pflegeversicherung",
+      "Rentenversicherung",
+      "Arbeitslosenversicherung"
+    ],
+    0,
+    "Leistungen der häuslichen und stationären Pflege gehören zur Pflegeversicherung."
+  ],
+  [
+    "Welche fünf Zweige gehören zur Sozialversicherung?",
+    [
+      "KV, UV, RV, AV, PV",
+      "KV, Hausrat, Haftpflicht, RV, PV",
+      "KV, Rechtsschutz, UV, RV, AV"
+    ],
+    0,
+    "Krankenversicherung schützt bei Krankheit, Unfallversicherung bei beruflichen Unfällen, Rentenversicherung bei Alter und Erwerbsminderung, Arbeitslosenversicherung bei Arbeitslosigkeit und Pflegeversicherung bei Pflegebedarf."
+  ],
+  [
+    "Welche zwei Leistungen gehören zur Krankenversicherung?",
+    [
+      "Arztbehandlung und Krankengeld",
+      "Pflegegeld und Altersrente",
+      "Kurzarbeitergeld und Unfallrente"
+    ],
+    0,
+    "Die Krankenkasse übernimmt notwendige medizinische Leistungen und kann bei längerer Arbeitsunfähigkeit Krankengeld zahlen."
+  ],
+  [
+    "Welche zwei Leistungen gehören zur Unfallversicherung?",
+    [
+      "Verletztengeld und Unfallrente",
+      "Altersrente und Kurzarbeitergeld",
+      "Pflegegeld und Familienversicherung"
+    ],
+    0,
+    "Nach einem versicherten Arbeitsunfall kann die Unfallversicherung neben der Heilbehandlung auch Einkommensersatz und bei bleibenden Folgen eine Rente leisten."
+  ],
+  [
+    "Welche zwei Leistungen gehören zur Rentenversicherung?",
+    [
+      "Altersrente und Erwerbsminderungsrente",
+      "Krankengeld und Pflegegeld",
+      "Arbeitslosengeld und Kurzarbeitergeld"
+    ],
+    0,
+    "Die Rentenversicherung sichert den Ruhestand und unter Voraussetzungen eine gesundheitlich bedingte Erwerbsminderung ab."
+  ],
+  [
+    "Welche zwei Leistungen gehören zur Arbeitslosenversicherung?",
+    [
+      "Arbeitslosengeld und Vermittlung",
+      "Pflegesachleistungen und Waisenrente",
+      "Arzneimittel und Unfallrente"
+    ],
+    0,
+    "Neben dem Einkommensersatz soll die Arbeitslosenversicherung die Rückkehr in Beschäftigung fördern."
+  ],
+  [
+    "Welche zwei Leistungen gehören zur Pflegeversicherung?",
+    [
+      "Pflegegeld und Pflegesachleistungen",
+      "Krankengeld und Altersrente",
+      "Unfallrente und Kurzarbeitergeld"
+    ],
+    0,
+    "Pflegegeld unterstützt selbst organisierte häusliche Pflege. Pflegesachleistungen finanzieren im Rahmen des Anspruchs professionelle ambulante Pflege."
+  ],
+  [
+    "Eine MFA bricht sich beim Ausrutschen auf dem Praxisboden den Arm. Wie ist der Fall einzuordnen?",
+    [
+      "Arbeitsunfall",
+      "Privater Freizeitunfall",
+      "Pflegebedürftigkeit"
+    ],
+    0,
+    "Der Unfall passiert während der versicherten beruflichen Tätigkeit. Deshalb ist die gesetzliche Unfallversicherung vorrangig zuständig."
+  ],
+  [
+    "Eine Friseurin entwickelt eine anerkannte berufsbedingte Hautkrankheit. Wer ist zuständig?",
+    [
+      "Gesetzliche Unfallversicherung",
+      "Arbeitslosenversicherung",
+      "Pflegeversicherung"
+    ],
+    0,
+    "Eine anerkannte Berufskrankheit ist neben Arbeits- und Wegeunfällen ein versichertes Risiko der Unfallversicherung."
+  ],
+  [
+    "Beim privaten Mountainbiken bleibt nach einem Sturz eine dauerhafte Beeinträchtigung. Welche private Versicherung kann ergänzen?",
+    [
+      "Private Unfallversicherung",
+      "Hausratversicherung",
+      "Rechtsschutzversicherung"
+    ],
+    0,
+    "Die gesetzliche Unfallversicherung deckt gewöhnliche Freizeitunfälle typischerweise nicht ab. Eine private Unfallversicherung kann bei vertraglich versicherten Unfallfolgen leisten; die normale Behandlung fällt grundsätzlich in die Krankenversicherung."
+  ],
+  [
+    "Welche Leistung ist steuerfinanziert und bedarfsabhängig?",
+    [
+      "Grundsicherung",
+      "Arbeitslosengeld aus der Arbeitslosenversicherung",
+      "Verletztengeld"
+    ],
+    0,
+    "Grundsicherung dient der Sicherung des Existenzminimums bei erfüllten Voraussetzungen. Arbeitslosengeld ist dagegen eine Versicherungsleistung."
+  ],
+  [
+    "Welche Leistung setzt grundsätzlich eine Anwartschaftszeit voraus?",
+    [
+      "Arbeitslosengeld",
+      "Grundsicherung allein wegen Bedürftigkeit",
+      "Private Haftpflichtleistung"
+    ],
+    0,
+    "Arbeitslosengeld setzt grundsätzlich vorherige versicherungspflichtige Zeiten und weitere Voraussetzungen voraus."
+  ],
+  [
+    "Wie lange kann ein unter 50-jähriger Arbeitsloser bei ausreichender Versicherungszeit regulär höchstens Arbeitslosengeld erhalten?",
+    [
+      "12 Monate",
+      "24 Monate",
+      "Unbegrenzt"
+    ],
+    0,
+    "Bei unter 50-Jährigen beträgt die reguläre Höchstdauer 12 Monate, sofern ausreichend Versicherungszeiten vorliegen. Die individuelle Dauer kann kürzer sein."
+  ],
+  [
+    "Ein 59-Jähriger war in den letzten fünf Jahren durchgehend versicherungspflichtig beschäftigt. Welche maximale ALG-Bezugsdauer ist grundsätzlich möglich?",
+    [
+      "24 Monate",
+      "12 Monate",
+      "60 Monate"
+    ],
+    0,
+    "Ab 58 Jahren und bei mindestens 48 Monaten anrechenbarer Versicherungszeit im maßgeblichen Fünfjahreszeitraum sind grundsätzlich bis zu 24 Monate möglich. Der 59-Jährige erfüllt im Beispiel beide Voraussetzungen."
+  ],
+  [
+    "4.000 € Brutto, GKV-Gesamtbeitrag 17,5 %. Wie hoch sind Gesamtbeitrag und Arbeitnehmeranteil?",
+    [
+      "700 € und 350 €",
+      "700 € und 700 €",
+      "350 € und 175 €"
+    ],
+    0,
+    "1. 4.000 € liegen unter der BBG von 5.812,50 €.\n2. 14,6 % + 2,9 % = 17,5 %.\n3. 4.000 × 17,5 ÷ 100 = 700 €.\n4. 700 ÷ 2 = 350 € Arbeitnehmeranteil."
+  ],
+  [
+    "7.000 € Brutto, GKV 17,5 %, BBG 5.812,50 €. Wie hoch ist der Gesamtbeitrag?",
+    [
+      "1.017,19 €",
+      "1.225 €",
+      "508,59 €"
+    ],
+    0,
+    "1. 7.000 € überschreiten die BBG.\n2. Bemessungsgrundlage: 5.812,50 €.\n3. 5.812,50 × 17,5 ÷ 100 = 1.017,1875 €.\n4. Gerundet: 1.017,19 €. Arbeitnehmeranteil aus ungerundetem Wert: ca. 508,59 €."
+  ],
+  [
+    "5.000 € Brutto, Rentenversicherung 18,6 %. Wie hoch ist der Arbeitnehmeranteil?",
+    [
+      "465 €",
+      "930 €",
+      "93 €"
+    ],
+    0,
+    "1. Beitragssatz pro Person: 18,6 ÷ 2 = 9,3 %.\n2. 5.000 × 9,3 ÷ 100 = 465 €.\nAlternativ: Gesamtbeitrag 5.000 × 18,6 ÷ 100 = 930 €; davon die Hälfte = 465 €."
+  ],
+  [
+    "5.000 € Brutto, Arbeitslosenversicherung 2,6 %. Wie hoch ist der Arbeitnehmeranteil?",
+    [
+      "65 €",
+      "130 €",
+      "26 €"
+    ],
+    0,
+    "1. 2,6 ÷ 2 = 1,3 % Arbeitnehmeranteil.\n2. 5.000 × 1,3 ÷ 100 = 65 €.\nDer Gesamtbeitrag beträgt 130 €."
+  ],
+  [
+    "10.000 € Brutto: Auf welchen Betrag wird im GKV-Unterrichtsbeispiel 2026 der Beitrag berechnet?",
+    [
+      "5.812,50 €",
+      "10.000 €",
+      "6.450 €"
+    ],
+    0,
+    "Die BBG begrenzt das beitragspflichtige Einkommen. 10.000 − 5.812,50 = 4.187,50 € bleiben oberhalb der Grenze unberücksichtigt. Die Versicherungspflichtgrenze ist nicht die Beitragsbemessungsgrenze. Das Beispiel setzt eine entsprechende GKV-Mitgliedschaft voraus."
+  ],
+  [
+    "Welche drei Maßnahmen könnten auf das demografische Rentenproblem reagieren?",
+    [
+      "Beiträge anpassen, Erwerbsbeteiligung erhöhen, ergänzende Altersvorsorge stärken",
+      "Beiträge abschaffen, Beschäftigung senken, Einnahmen streichen",
+      "Pflegegrade abschaffen, Arztbesuche verbieten, Hausrat versichern"
+    ],
+    0,
+    "Relativ weniger Beitragszahler müssen mehr Rentner finanzieren. Denkbare Maßnahmen betreffen Einnahmen, Renteneintrittsalter, Bundeszuschüsse und ergänzende Vorsorge. Jede Maßnahme hat unterschiedliche Auswirkungen."
+  ],
+  [
+    "Was unterscheidet Arbeitslosengeld und Grundsicherung bei der Höhe?",
+    [
+      "ALG orientiert sich am früheren versicherten Einkommen, Grundsicherung am Bedarf",
+      "Beides ist stets derselbe Betrag",
+      "Grundsicherung richtet sich ausschließlich nach dem früheren Brutto"
+    ],
+    0,
+    "Neben der unterschiedlichen Finanzierung unterscheiden sich Anspruch, Berechnung und Bezugsdauer. ALG ist zeitlich begrenzt; Grundsicherung kann bei fortbestehenden Voraussetzungen weiter gewährt werden."
+  ],
+  [
+    "Welche Kategorie ist die Hausratversicherung?",
+    [
+      "Sachversicherung",
+      "Personenversicherung",
+      "Vermögensversicherung"
+    ],
+    0,
+    "Sie versichert bewegliche Sachen im Haushalt gegen vereinbarte Gefahren, etwa Einbruchdiebstahl oder Feuer."
+  ],
+  [
+    "Welche Kategorie ist die Berufsunfähigkeitsversicherung?",
+    [
+      "Personenversicherung",
+      "Sachversicherung",
+      "Gebäudeversicherung"
+    ],
+    0,
+    "Sie sichert das personenbezogene Risiko ab, den versicherten Beruf aus gesundheitlichen Gründen nicht mehr ausüben zu können. Maßgeblich sind die Vertragsbedingungen."
+  ],
+  [
+    "Welche Kategorie ist die Privathaftpflicht?",
+    [
+      "Vermögensversicherung",
+      "Personenversicherung",
+      "Sachversicherung"
+    ],
+    0,
+    "Sie schützt vor berechtigten Schadenersatzansprüchen Dritter und wehrt unberechtigte Ansprüche im vereinbarten Umfang ab."
+  ],
+  [
+    "Was bedeutet Unterversicherung bei einer Sachversicherung?",
+    [
+      "Versicherungssumme liegt unter dem Versicherungswert",
+      "Versicherungssumme liegt über dem Wert",
+      "Es gibt immer zwei Versicherer"
+    ],
+    0,
+    "Bei Unterversicherung kann der Schaden abhängig vom Vertrag anteilig gekürzt werden. Beispiel: Wert 40.000 €, Summe 20.000 €, Schaden 10.000 €; ohne Unterversicherungsverzicht wären rechnerisch 5.000 € möglich."
+  ],
+  [
+    "Was bedeutet Überversicherung bei einer Sachversicherung?",
+    [
+      "Versicherungssumme liegt über dem Versicherungswert",
+      "Versicherungssumme liegt unter dem Wert",
+      "Der Versicherte hat keinen Vertrag"
+    ],
+    0,
+    "Eine zu hohe Versicherungssumme kann unnötige Beiträge verursachen. Bei einer Schadenversicherung wird dadurch grundsätzlich kein Gewinn über den tatsächlichen Schaden hinaus erzielt."
+  ],
+  [
+    "Ein Hund beißt einen Passanten. Welche Versicherung ist typischerweise passend?",
+    [
+      "Tierhalterhaftpflicht",
+      "Hausratversicherung",
+      "Berufsunfähigkeitsversicherung"
+    ],
+    0,
+    "Die Tierhalterhaftpflicht kann berechtigte Schadenersatzansprüche wegen Schäden durch das versicherte Tier übernehmen."
+  ],
+  [
+    "Nach einem Einbruch fehlen Laptop und Fernseher. Welche Versicherung ist passend?",
+    [
+      "Hausratversicherung",
+      "Wohngebäudeversicherung",
+      "Rentenversicherung"
+    ],
+    0,
+    "Laptop und Fernseher sind bewegliche Einrichtungsgegenstände. Einbruchdiebstahl gehört typischerweise zu den versicherten Gefahren der Hausratversicherung."
+  ],
+  [
+    "Ein selbst verschuldeter Verkehrsunfall beschädigt das fremde Auto. Welche Versicherung ist zuständig?",
+    [
+      "Kfz-Haftpflicht",
+      "Hausratversicherung",
+      "Private Unfallversicherung"
+    ],
+    0,
+    "Die Kfz-Haftpflicht deckt berechtigte Ansprüche geschädigter Dritter im versicherten Umfang. Eigene Fahrzeugschäden sind davon zu unterscheiden."
+  ],
+  [
+    "Ein Rohrbruch beschädigt fest eingebaute Gebäudeteile. Welche Versicherung passt?",
+    [
+      "Wohngebäudeversicherung bei versicherter Leitungswassergefahr",
+      "Hausratversicherung für alle Gebäudeteile",
+      "Arbeitslosenversicherung"
+    ],
+    0,
+    "Die Wohngebäudeversicherung betrifft das Gebäude und fest verbundene Bestandteile. Beweglicher Hausrat ist davon abzugrenzen."
+  ],
+  [
+    "Wie lautet die typische Reihenfolge im sozialgerichtlichen Rechtsweg?",
+    [
+      "Bescheid → Widerspruch → Sozialgericht → Landessozialgericht → Bundessozialgericht",
+      "Sozialgericht → Bescheid → Widerspruch",
+      "Bundessozialgericht → Krankenkasse → Bescheid"
+    ],
+    0,
+    "Zunächst entscheidet der Träger durch Bescheid. In der Regel folgt das Widerspruchsverfahren, anschließend kommen die Gerichtsinstanzen bei erfüllten Zulässigkeitsvoraussetzungen in Betracht."
+  ],
+  [
+    "Was unterscheidet Handwerkskammer und Innung?",
+    [
+      "Kammer erfüllt gesetzliche Aufgaben; Innung ist grundsätzlich freiwilliger Zusammenschluss von Handwerksbetrieben",
+      "Beide sind Krankenkassen",
+      "Innung ist eine private Rentenversicherung"
+    ],
+    0,
+    "Die Handwerkskammer ist eine Körperschaft des öffentlichen Rechts mit gesetzlich übertragenen Aufgaben. Innungen vertreten vor allem die fachlichen und wirtschaftlichen Interessen ihrer Mitgliedsbetriebe und können Ausbildungs- und Prüfungsaufgaben übernehmen."
+  ]
 ];
 
 const $ = id => document.getElementById(id);
@@ -451,7 +1220,7 @@ function nextQuestion(){
 
 function resetQuiz(){
   const amount = Number($('mode').value);
-  activeQuestions = shuffle(baseQuestions).slice(0, amount);
+  activeQuestions = shuffle(baseQuestions).slice(0, amount).map(q=>{const a=shuffle(q[1].map((v,i)=>({v,correct:i===q[2]})));return [q[0],a.map(x=>x.v),a.findIndex(x=>x.correct),q[3]]});
   position = 0;
   points = 0;
   mistakes = [];
