@@ -1,7 +1,454 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sozialkompass | Fünf Sozialversicherungen</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#14243a;font:16px/1.6 system-ui,sans-serif}header{background:#102c45;color:white;padding:45px 6%;background-image:radial-gradient(ellipse at right,#236b80,transparent 65%)}h1{font-size:clamp(32px,5vw,58px);line-height:1.1;margin:12px 0}h2{font-size:27px}small,.muted{color:#64748b}header small{color:#a7e4e6;letter-spacing:3px}nav{position:sticky;top:0;background:white;display:flex;gap:8px;overflow:auto;padding:12px 5%;box-shadow:0 2px 10px #0001;z-index:5}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;background:#e4edf4;color:#14243a;font-weight:650}button:hover,button.active{background:#146b78;color:white}main{max-width:1250px;margin:auto;padding:25px}section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{background:white;border-radius:18px;padding:23px;box-shadow:0 5px 20px #16324c0b;border-top:5px solid var(--accent,#146b78)}.pillar{cursor:pointer}.pillar:hover{transform:translateY(-3px)}.emoji{font-size:40px}.year{font-weight:bold;color:var(--accent)}.detail{margin-top:20px}h3{line-height:1.25}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #dce5ed}th{background:#e5edf3}.scroll{overflow:auto}input,select{padding:10px;border:1px solid #b8c8d6;border-radius:8px;max-width:100%;background:white}.answer{padding:12px;margin:6px 0;display:block;width:100%;text-align:left}.correct{background:#d6f5e1!important;color:#185c35!important}.wrong{background:#ffe0e0!important;color:#9c2222!important}.feedback{font-weight:bold;margin:12px 0}.bar{height:10px;background:#dce7ed;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#148d88;transition:width .3s}footer{text-align:center;padding:30px;color:#64748b}details{background:white;padding:16px;border-radius:12px;margin:10px 0}summary{cursor:pointer;font-weight:bold} @media print{nav,button,footer{display:none}section{display:block!important}.card{break-inside:avoid}header{background:white;color:black}}.emoji{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,white);color:var(--accent);margin-bottom:14px}.emoji svg{width:43px;height:43px}.pillar{transition:transform .2s,box-shadow .2s}.pillar:hover,.pillar.selected{box-shadow:0 6px 24px #16324c22;outline:2px solid var(--accent)}.detail h2{display:flex;align-items:center;gap:14px}.detail h2 svg{width:40px;height:40px;color:var(--accent);flex-shrink:0}.learnblock{padding:18px;border-radius:14px;background:#f1f5f9;margin:14px 0}.learnblock h3{margin:0 0 8px;font-size:17px}.example{border-left:4px solid var(--accent);background:#f5fafc}.detail p{margin:8px 0}.answer:focus-visible,button:focus-visible{outline:3px solid #148d88;outline-offset:3px}.feedback{padding:12px;border-radius:10px;background:#f1f5f9}.feedback:empty{display:none}.quizmeta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.quizmeta label{font-weight:bold}.questionlabel{font-size:13px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:1px}#review details{border:1px solid #dce5ed} @media(max-width:600px){main{padding:16px}.card{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar h3{overflow-wrap:anywhere;font-size:15px}.pillar p{font-size:13px}.emoji{width:54px;height:54px}.emoji svg{width:34px;height:34px}}</style><header><small>WIRTSCHAFT · LERNMODUL 01</small><h1>Die 5 Säulen der<br>Sozialversicherung</h1><p>Verstehen. Anwenden. Wissen testen.</p></header><nav id="nav"></nav><main><section id="lernen" class="active"><h2>Fünf Risiken, fünf Versicherungen</h2><p>Wähle eine Säule aus, um sie genauer kennenzulernen.</p><div class="grid" id="pillars"></div><div class="card detail" id="detail"></div><h2>Alle fünf im Vergleich</h2><div class="scroll"><table id="overview"></table></div></section><section id="grund"><h2>Die Grundlagen</h2><div id="terms"></div><div class="card"><h3>Generationenvertrag</h3><div style="font-size:24px;text-align:center">👷 Erwerbstätige → Beiträge → 👵 Rentner</div><p>Die laufenden Beiträge finanzieren zusammen mit weiteren Mitteln die heutigen Renten. Spätere Erwerbsgenerationen finanzieren wiederum die Renten der heute Arbeitenden. Das ist das Umlageverfahren. Wenn weniger Erwerbstätige für mehr Rentner aufkommen müssen, steigt der Finanzierungsdruck. Mögliche politische Reaktionen sind höhere Beiträge, Änderungen des Renteneintrittsalters oder ergänzende private Altersvorsorge.</p></div></section><section id="rechner"><h2>Beitragsrechner</h2><div class="card"><p>Vereinfachtes Beispiel zur Krankenversicherung nach dem Unterrichtsmaterial 2026 (durchschnittlicher Zusatzbeitrag 2,9 %).</p><label>Monatsbrutto in Euro <input id="salary" type="number" min="0" value="7200" oninput="calc()"></label><div id="result"></div><p class="muted">Keine vollständige Lohnabrechnung. Individuelle Zusatzbeiträge und Sonderregeln können abweichen.</p></div></section><section id="quiz"><h2>Prüfungstraining</h2><p>Trainiere mit 50 Fragen aus Grundlagen, Versicherungsfällen und Beitragsrechnung. Jede Antwort wird direkt erklärt.</p><div class="card"><div class="quizmeta"><label for="mode">Umfang:</label><select id="mode" onchange="reset()"><option value="50">Alle 50 Fragen</option><option value="20">20 zufällige Fragen</option><option value="10">10 zufällige Fragen</option></select><button onclick="reset()">Fragen mischen</button></div><div class="questionlabel">Wähle die richtige Antwort</div><div id="score"></div><div class="bar"><span id="progress"></span></div><h3 id="question"></h3><div id="options"></div><div class="feedback" id="feedback" aria-live="polite"></div><button id="next" onclick="next()" hidden>Weiter →</button><button onclick="reset()">Neu starten</button></div></section></main><footer>Sozialkompass · Grundlage: Lernmaterial und Übungsblätter Sozialversicherungen, September 2026 · offline nutzbar</footer><script>
-const data=[['🏥','Krankenversicherung',1883,'Krankenkassen','Krankheit und Vorsorge','Arzt- und Zahnarztbehandlung, Arzneimittel, Krankenhaus, Krankengeld, Familienversicherung','Arbeitgeber + Arbeitnehmer','Bei längerer Arbeitsunfähigkeit kann nach der Entgeltfortzahlung Krankengeld folgen. Digitale Instrumente: eGK, E-Rezept und ePA.','#087f8c'],['🦺','Unfallversicherung',1884,'Berufsgenossenschaften / Unfallkassen','Arbeitsunfall, Wegeunfall, Berufskrankheit','Prävention, Heilbehandlung, Verletztengeld, Rehabilitation, Unfallrente','Arbeitgeber allein','Ein privater Freizeitunfall fällt normalerweise nicht unter die gesetzliche Unfallversicherung.','#d97706'],['👵','Rentenversicherung',1889,'Deutsche Rentenversicherung','Alter, Erwerbsminderung, Tod','Altersrente, Erwerbsminderungsrente, Reha, Hinterbliebenenrente','Arbeitgeber + Arbeitnehmer; staatliche Mittel','Generationenvertrag: laufende Beiträge finanzieren laufende Renten.','#7955b5'],['💼','Arbeitslosenversicherung',1927,'Bundesagentur für Arbeit','Arbeitslosigkeit','Arbeitslosengeld, Vermittlung, Beratung, Weiterbildung, Kurzarbeitergeld','Arbeitgeber + Arbeitnehmer','Arbeitslosengeld ist eine Versicherungsleistung bei erfüllten Voraussetzungen; Grundsicherung ist steuerfinanziert und bedarfsabhängig.','#2563a6'],['🤝','Pflegeversicherung',1995,'Pflegekassen','Pflegebedürftigkeit','Pflegegeld, Pflegesachleistungen, häusliche und stationäre Pflege','Arbeitgeber + Arbeitnehmer; Sonderregeln','Die Pflegeversicherung ist eine Teilabsicherung und deckt nicht automatisch sämtliche Pflegekosten.','#be4268']];
-const extra=[["Krankenversicherung","Sie schützt vor den finanziellen Folgen von Krankheiten und unterstützt die Vorsorge. Wer beispielsweise eine Grippe hat, kann ärztlich behandelt werden. Bei einer längeren Arbeitsunfähigkeit zahlt der Arbeitgeber in der Regel bis zu sechs Wochen Entgeltfortzahlung; anschließend kommt Krankengeld infrage.","Eine MFA erkrankt an einer Lungenentzündung und ist acht Wochen arbeitsunfähig. Die Krankenkasse übernimmt die Behandlung und kann nach der Entgeltfortzahlung Krankengeld zahlen.","Eine private Freizeitverletzung ist grundsätzlich ein Fall der Krankenversicherung, nicht der beruflichen Unfallversicherung.","14,6 % allgemeiner Beitrag plus kassenindividueller Zusatzbeitrag; im Unterrichtsbeispiel 2,9 %."],["Unfallversicherung","Sie verhindert Arbeitsunfälle und Berufskrankheiten und hilft nach einem versicherten Unfall bei der Wiederherstellung der Gesundheit und Arbeitsfähigkeit. Auch der versicherte Weg zur Arbeit oder Ausbildung ist geschützt.","Ein Orthopädietechnik-Azubi verletzt sich an einer Schleifmaschine. Die Berufsgenossenschaft übernimmt bei einem anerkannten Arbeitsunfall die erforderliche Behandlung und Rehabilitation.","Ein Sturz beim privaten Einkauf ist normalerweise kein Arbeitsunfall. Eine Unfallanzeige ist bei Tod oder Arbeitsunfähigkeit von mehr als drei Kalendertagen erforderlich; der Arbeitgeber erstattet sie.","Arbeitgeber tragen die Beiträge allein; die Höhe richtet sich unter anderem nach dem Unfallrisiko."],["Rentenversicherung","Sie sichert Einkommen im Alter und bei Erwerbsminderung ab und unterstützt Hinterbliebene. Rehabilitation soll die Erwerbsfähigkeit erhalten oder wiederherstellen. Das Umlageverfahren verbindet die Generationen: heutige Beiträge und Bundesmittel finanzieren heutige Renten.","Ein Orthopädietechniker kann nach einer schweren Erkrankung nur noch eingeschränkt arbeiten. Je nach Voraussetzungen kann die Rentenversicherung Rehabilitation oder eine Erwerbsminderungsrente leisten.","Die gesetzliche Rente ist kein persönliches Sparkonto. Für Jahrgänge ab 1964 beträgt die Regelaltersgrenze 67 Jahre.","18,6 % insgesamt, grundsätzlich 9,3 % je Arbeitnehmer und Arbeitgeber."],["Arbeitslosenversicherung","Sie ersetzt bei erfüllten Voraussetzungen vorübergehend einen Teil des weggefallenen Einkommens und unterstützt die Rückkehr in Beschäftigung. Beratung, Vermittlung und Weiterbildung sollen Arbeitslosigkeit verkürzen oder verhindern.","Eine Praxis schließt und eine angestellte MFA verliert ihren Arbeitsplatz. Bei erfüllter Anwartschaft und weiteren Voraussetzungen kann sie Arbeitslosengeld erhalten.","Arbeitslosengeld ist beitragsfinanziert; die Grundsicherung ist steuerfinanziert und setzt insbesondere Bedürftigkeit voraus.","2,6 % insgesamt, grundsätzlich 1,3 % je Arbeitnehmer und Arbeitgeber."],["Pflegeversicherung","Sie hilft Menschen, die wegen gesundheitlicher Einschränkungen dauerhaft auf Unterstützung angewiesen sind. Die Einstufung erfolgt anhand der Selbstständigkeit in Pflegegrade 1 bis 5. Leistungen können beispielsweise Angehörigenpflege oder professionelle Pflege unterstützen.","Ein älterer Patient benötigt dauerhaft Hilfe beim Anziehen, Waschen und Essen. Nach Begutachtung und Feststellung eines Pflegegrades kann die Pflegekasse Leistungen gewähren.","Pflegebedürftigkeit ist nicht auf ältere Menschen beschränkt. Die Pflegeversicherung ist eine Teilabsicherung, keine vollständige Kostenerstattung.","Grundsätzlich gemeinsame Finanzierung; Kinderzahl, Kinderlosenzuschlag und Sonderregelung in Sachsen können die Anteile beeinflussen."]];const icons=["<path d=\"M12 21S3 15 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7-9 13-9 13Z\"/><path d=\"M4 12h4l2-4 3 8 2-4h5\"/>","<path d=\"M12 22c5-3 8-7 8-13V5l-8-3-8 3v4c0 6 3 10 8 13Z\"/><path d=\"m8 12 3 3 5-6\"/>","<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M16 8a5 5 0 1 0 0 8M7 11h7M7 13h7\"/>","<rect x=\"3\" y=\"7\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M8 7V4h8v3M3 12h18M10 12v3h4v-3\"/>","<path d=\"M12 9c-4-6-10 0 0 7 10-7 4-13 0-7Z\"/><path d=\"M3 13v5l5 4M21 13v5l-5 4M3 16l5 3M21 16l-5 3\"/>"];const svg=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[i]+'</svg>';const $=id=>document.getElementById(id); const tabs=[['lernen','Die 5 Säulen'],['grund','Grundlagen'],['rechner','Rechnen'],['quiz','Quiz & Fälle']];$('nav').innerHTML=tabs.map(([id,n],i)=>`<button class="${i?'':'active'}" onclick="show('${id}',this)">${n}</button>`).join('');function show(id,b){document.querySelectorAll('section,nav button').forEach(e=>e.classList.remove('active'));$(id).classList.add('active');b.classList.add('active')}
-$('pillars').innerHTML=data.map((d,i)=>`<button class="card pillar" style="--accent:${d[8]};text-align:left;background:white;color:#14243a" onclick="detail(${i})"><div class="emoji">${svg(i)}</div><h3>${d[1]}</h3><div class="year">Seit ${d[2]}</div><p>${d[4]}</p></button>`).join('');function detail(i){let d=data[i],x=extra[i];document.querySelectorAll('.pillar').forEach((b,j)=>{b.classList.toggle('selected',j===i);b.setAttribute('aria-pressed',j===i)});$('detail').style.setProperty('--accent',d[8]);$('detail').innerHTML=`<h2>${svg(i)} ${d[1]}</h2><div class="grid"><div class="learnblock"><h3>Seit ${d[2]}</h3><b>Träger:</b> ${d[3]}</div><div class="learnblock"><h3>Wovor schützt sie?</h3>${d[4]}</div></div><div class="learnblock"><h3>Aufgabe verständlich erklärt</h3>${x[1]}</div><div class="learnblock"><h3>Typische Leistungen</h3><ul>${d[5].split(", ").map(v=>`<li>${v}</li>`).join("")}</ul></div><div class="learnblock example"><h3>Beispiel aus dem Berufsalltag</h3>${x[2]}</div><div class="learnblock"><h3>Wer zahlt?</h3><p>${d[6]}</p><p>${x[4]}</p></div><div class="learnblock"><h3>Wichtig für die Prüfung</h3><p>${x[3]}</p><p>${d[7]}</p></div>`}detail(0);$('overview').innerHTML='<tr><th>Versicherung</th><th>Träger</th><th>Finanzierung</th></tr>'+data.map(d=>`<tr><td>${d[1]}</td><td>${d[3]}</td><td>${d[6]}</td></tr>`).join('');
-$('terms').innerHTML=[['Pflichtversicherung','Bestimmte Personengruppen sind kraft Gesetzes versichert.'],['Solidaritätsprinzip','Beiträge richten sich vor allem nach dem Einkommen; Leistungen nach dem versicherten Bedarf und den gesetzlichen Voraussetzungen.'],['Selbstverwaltung','Versicherungsträger erfüllen gesetzlich übertragene Aufgaben eigenständig.'],['Rechtsanspruch','Wer die gesetzlichen Voraussetzungen erfüllt, kann die Leistung beanspruchen.'],['Beitragsbemessungsgrenze (BBG)','Nur Einkommen bis zu dieser Grenze wird zur Beitragsberechnung herangezogen.'],['Versicherungspflichtgrenze (JAEG)','Einkommensgrenze, die für die Versicherungspflicht von Arbeitnehmern in der gesetzlichen Krankenversicherung wichtig ist.'],['Brutto und Netto','Brutto ist der Verdienst vor Abzügen; netto ist der Betrag nach Steuern und Sozialabgaben.']].map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('');function calc(){let s=Math.max(0,Number($('salary').value)||0),b=Math.min(s,5812.5),f=x=>x.toLocaleString('de-DE',{style:'currency',currency:'EUR'});$('result').innerHTML=`<h3>Beitragspflichtiges Einkommen: ${f(b)}</h3><p>BBG: 5.812,50 € · Beitragssatz: 14,6 % + 2,9 % = 17,5 %</p><p>Gesamtbeitrag: <b>${f(b*.175)}</b></p><p>Arbeitnehmeranteil: <b>${f(b*.0875)}</b> · Arbeitgeberanteil: <b>${f(b*.0875)}</b></p>`}calc();
-const qs=[['Eine MFA stürzt auf dem nassen Praxisboden.',1],['Ein Azubi verunglückt auf dem direkten Arbeitsweg.',1],['Eine anerkannte Berufskrankheit wird festgestellt.',1],['Eine Arbeitnehmerin muss wegen einer Krankheit ins Krankenhaus.',0],['Ein Arbeitnehmer verliert seinen Job und erfüllt die Anwartschaftszeit.',3],['Eine ältere Person braucht dauerhaft Hilfe bei der Körperpflege.',4],['Ein Versicherter erreicht das Rentenalter.',2],['Welche Versicherung zahlt bei erfüllten Voraussetzungen eine Waisenrente?',2],['Welche Versicherung wird allein vom Arbeitgeber finanziert?',1],['Welche Versicherung wurde 1995 eingeführt?',4],['Welche Versicherung zahlt bei längerer Krankheit unter Voraussetzungen Krankengeld?',0],['Welche Versicherung bietet Kurzarbeitergeld?',3]].map(([q,i])=>({q,a:data.map(d=>d[1]),i,e:'Zuständig: '+data[i][1]+'. '+extra[i][1]}));qs.push({q:'Was bedeutet Beitragsbemessungsgrenze?',a:['Grenze des beitragspflichtigen Einkommens','Mindestlohn','Grenze des Rentenalters'],i:0,e:'Oberhalb der BBG steigt der Beitrag durch zusätzliches Einkommen nicht weiter.'},{q:'Was bedeutet Generationenvertrag?',a:['Jeder spart nur für sich','Laufende Beiträge finanzieren laufende Renten','Nur Arbeitgeber zahlen'],i:1,e:'Das ist das Umlageverfahren.'},{q:'Was unterscheidet Grundsicherung vom Arbeitslosengeld?',a:['Nichts','Grundsicherung ist eine private Versicherung','Grundsicherung ist steuerfinanziert und bedarfsabhängig'],i:2,e:'Arbeitslosengeld ist eine Versicherungsleistung.'});qs.push(...[["Wer ist Träger der Krankenversicherung?",["Krankenkassen","Pflegekassen","Berufsgenossenschaften"],0,"Die gesetzlichen Krankenkassen sind Träger der Krankenversicherung."],["Wer ist Träger der Unfallversicherung?",["Bundesagentur für Arbeit","Berufsgenossenschaften und Unfallkassen","Deutsche Rentenversicherung"],1,"Berufsgenossenschaften und Unfallkassen sind die Träger."],["Wer ist Träger der Rentenversicherung?",["Pflegekassen","Krankenkassen","Deutsche Rentenversicherung"],2,"Die Deutsche Rentenversicherung ist zuständig."],["Wer ist Träger der Arbeitslosenversicherung?",["Bundesagentur für Arbeit","Gesundheitsamt","Krankenkassen"],0,"Die Bundesagentur für Arbeit ist Träger."],["Wer ist Träger der Pflegeversicherung?",["Jobcenter","Pflegekassen","Berufsgenossenschaften"],1,"Die Pflegekassen sind zuständig."],["Wann wurde die Krankenversicherung eingeführt?",["1927","1889","1883"],2,"1883 begann die gesetzliche Krankenversicherung."],["Wann wurde die Unfallversicherung eingeführt?",["1884","1995","1927"],0,"Die Unfallversicherung folgte 1884."],["Wann wurde die Rentenversicherung eingeführt?",["1883","1889","1995"],1,"Die Rentenversicherung entstand 1889."],["Wann wurde die Arbeitslosenversicherung eingeführt?",["1995","1884","1927"],2,"Die Arbeitslosenversicherung entstand 1927."],["Was bedeutet Pflichtversicherung?",["Bestimmte Personen sind gesetzlich zur Versicherung verpflichtet.","Jeder entscheidet frei.","Nur Rentner sind versichert."],0,"Die Versicherungspflicht entsteht kraft Gesetzes."],["Was bedeutet Solidaritätsprinzip?",["Jeder erhält exakt seine Beiträge zurück.","Beiträge richten sich vor allem nach Einkommen, Leistungen nach gesetzlichen Regeln und Bedarf.","Alle zahlen immer gleich viel."],1,"Das Solidaritätsprinzip verteilt Risiken gemeinschaftlich."],["Was bedeutet Selbstverwaltung?",["Versicherte verwalten ihre Beiträge privat.","Der Arbeitgeber entscheidet über jede Leistung.","Träger erfüllen gesetzliche Aufgaben eigenständig."],2,"Sozialversicherungsträger haben gesetzlich geregelte Selbstverwaltung."],["Was ist ein Rechtsanspruch?",["Eine Leistung kann bei erfüllten gesetzlichen Voraussetzungen verlangt werden.","Eine freiwillige Spende.","Ein Rabatt beim Arzt."],0,"Der Anspruch ergibt sich aus dem Gesetz."],["Was ist die Versicherungspflichtgrenze?",["Die maximale Beitragshöhe.","Eine Einkommensgrenze für die GKV-Pflicht von Arbeitnehmern.","Die Altersgrenze für die Rente."],1,"Die JAEG betrifft die Versicherungspflicht, die BBG die Beitragsberechnung."],["Was ist Bruttolohn?",["Auszahlung nach Abzügen","Nur die Steuer","Verdienst vor Abzügen"],2,"Brutto ist der Verdienst vor Steuern und Sozialabgaben."],["Welche Versicherung übernimmt normalerweise eine private Sportverletzung?",["Krankenversicherung","Unfallversicherung des Betriebs","Arbeitslosenversicherung"],0,"Private Freizeitunfälle fallen grundsätzlich nicht unter die berufliche Unfallversicherung."],["Wann kommt bei längerer Erkrankung typischerweise Krankengeld infrage?",["Am ersten Tag immer","Nach der Entgeltfortzahlung, meist sechs Wochen","Erst nach einem Jahr"],1,"Bei erfüllten Voraussetzungen folgt Krankengeld auf die Entgeltfortzahlung."],["Welche digitale Anwendung enthält elektronische Rezepte?",["Pflegegrad","Unfallanzeige","E-Rezept"],2,"Das E-Rezept dient der elektronischen Verordnung."],["Wann muss der Arbeitgeber einen nicht tödlichen Arbeitsunfall grundsätzlich melden?",["Bei mehr als drei Kalendertagen Arbeitsunfähigkeit","Bei jeder kleinen Schramme","Erst nach sechs Monaten"],0,"Bei mehr als drei Kalendertagen Arbeitsunfähigkeit ist eine Unfallanzeige erforderlich."],["Wer erstattet die Unfallanzeige?",["Der Patient immer selbst","Der Arbeitgeber","Die Pflegekasse"],1,"Der Unternehmer bzw. Arbeitgeber erstattet die Anzeige."],["Welche Leistung unterstützt Angehörige bei einem Todesfall?",["Kurzarbeitergeld","Pflegegeld","Hinterbliebenenrente"],2,"Hinterbliebenenrenten gehören zur Rentenversicherung."],["Was ist ein Ziel der Rehabilitation?",["Erwerbsfähigkeit erhalten oder wiederherstellen","Steuern erhöhen","Arbeitslosigkeit verlängern"],0,"Rehabilitation unterstützt Teilhabe und Erwerbsfähigkeit."],["Welche Herausforderung hat der Generationenvertrag?",["Immer mehr Beitragszahler pro Rentner","Relativ weniger Erwerbstätige gegenüber älteren Menschen","Keine demografischen Veränderungen"],1,"Eine alternde Gesellschaft belastet das Umlageverfahren."],["Welche Leistung hilft bei vorübergehendem Arbeitsausfall im Betrieb?",["Waisenrente","Pflegegeld","Kurzarbeitergeld"],2,"Kurzarbeitergeld soll Beschäftigung sichern."],["Wie viele Pflegegrade gibt es?",["Fünf","Drei","Zehn"],0,"Es gibt Pflegegrade 1 bis 5."],["Was bedeutet Pflegesachleistung?",["Eine private Rentenzahlung","Professionelle Pflegeleistungen, die im Rahmen des Anspruchs finanziert werden","Ein Arbeitslosengeld"],1,"Pflegesachleistungen unterstützen professionelle häusliche Pflege."],["Deckt die Pflegeversicherung immer sämtliche Pflegekosten?",["Ja, ohne Ausnahme","Nur im Krankenhaus","Nein, sie ist eine Teilabsicherung"],2,"Eigenanteile können verbleiben."],["Bei 3.000 € Brutto und 17,5 % GKV-Gesamtbeitrag: Wie hoch ist der Gesamtbeitrag?",["525 €","262,50 €","175 €"],0,"3.000 × 0,175 = 525 €."],["Wie hoch ist dabei der Arbeitnehmeranteil bei hälftiger Aufteilung?",["525 €","262,50 €","17,50 €"],1,"525 ÷ 2 = 262,50 €."],["Welche Bemessungsgrundlage gilt im Unterrichtsbeispiel bei 7.200 € Brutto für die GKV?",["7.200 €","6.450 €","5.812,50 €"],2,"Die BBG begrenzt das beitragspflichtige Einkommen."],["Welche Aussage zur Finanzierung ist richtig?",["Unfallversicherung allein Arbeitgeber, andere Zweige grundsätzlich gemeinsam","Alle Zweige allein Arbeitnehmer","Alle Zweige ausschließlich Steuern"],0,"Die Unfallversicherung ist der wichtige Sonderfall."],["Ein Azubi hat einen anerkannten Wegeunfall. Was ist vorrangig zuständig?",["Rentenversicherung","Unfallversicherung","Pflegeversicherung"],1,"Der versicherte Arbeitsweg gehört zur Unfallversicherung."],["Eine Friseurin hat eine anerkannte berufsbedingte Hautkrankheit. Wer ist zuständig?",["Arbeitslosenversicherung","Pflegeversicherung","Unfallversicherung"],2,"Anerkannte Berufskrankheiten gehören zur gesetzlichen Unfallversicherung."],["Was unterscheidet Arbeitslosengeld und Grundsicherung?",["Versicherungsleistung gegenüber steuerfinanzierter bedarfsabhängiger Leistung","Beide sind private Versicherungen","Beide sind Altersrenten"],0,"Die Finanzierung und Anspruchsvoraussetzungen unterscheiden sich."],["Welche Versicherung kann eine beitragsfreie Familienversicherung anbieten?",["Unfallversicherung","Krankenversicherung","Arbeitslosenversicherung"],1,"Unter Voraussetzungen sind Angehörige beitragsfrei gesetzlich krankenversichert."]].map(([q,a,i,e])=>({q,a,i,e})));const allQs=qs.slice();let activeQs=allQs.slice(),mistakes=[];let pos=0,points=0,locked=false;function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function render(){locked=false;$('next').hidden=true;$('feedback').textContent='';$('progress').style.width=100*pos/activeQs.length+'%';$('score').textContent=`${pos} / ${activeQs.length} bearbeitet · ${points} richtig`;if(pos===activeQs.length){$('question').textContent=`Ergebnis: ${points} von ${activeQs.length} Punkten`;$('options').innerHTML='<p>'+Math.round(points/activeQs.length*100)+' % richtig</p><div id="review">'+(mistakes.length?'<h3>Deine Lernfelder</h3>'+mistakes.map(m=>'<details><summary>'+m.q+'</summary><p><b>Richtige Antwort:</b> '+m.a+'</p><p>'+m.e+'</p></details>').join(''):'<p>Alle Fragen richtig beantwortet!</p>')+'</div>';return}let q=activeQs[pos];$('question').textContent=q.q;$('options').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="choose(${i})">${a}</button>`).join('')}function choose(i){if(locked)return;locked=true;let q=activeQs[pos],bs=$('options').children;bs[q.i].classList.add('correct');if(i===q.i)points++;else {bs[i].classList.add('wrong');mistakes.push({q:q.q,a:q.a[q.i],e:q.e})} Array.from(bs).forEach(b=>b.disabled=true);$('feedback').textContent=(i===q.i?'Richtig! ':'Nicht ganz. ')+q.e;$('next').hidden=false}function next(){if(!locked)return;pos++;render()}function reset(){pos=points=0;mistakes=[];activeQs=shuffle(allQs).slice(0,Number($('mode').value));render()}reset();</script></html>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sozialkompass | Die 5 Säulen der Sozialversicherung</title>
+  <style>
+    :root{
+      --bg:#eef2f6;
+      --surface:#ffffff;
+      --surface-2:#f7f9fc;
+      --text:#183042;
+      --muted:#5c7183;
+      --line:#d8e1e8;
+      --brand:#1f4f72;
+      --brand-2:#355f84;
+      --ok:#dff3e6;
+      --ok-text:#1f5d35;
+      --bad:#fbe1e1;
+      --bad-text:#8f2121;
+      --shadow:0 8px 24px rgba(14,36,58,.08);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    header{background:linear-gradient(135deg,#163a55,#315b7a);color:#fff;padding:54px 6% 42px}
+    header .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+    h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:10px 0 12px}
+    header p{max-width:760px;margin:0;color:#dbe8f2}
+    nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);display:flex;gap:10px;overflow:auto;padding:14px 5%;border-bottom:1px solid var(--line)}
+    button,input,select{font:inherit}
+    nav button,.control-btn,.answer{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:12px;padding:11px 16px;font-weight:600;cursor:pointer;transition:.2s ease}
+    nav button:hover, nav button.active,.control-btn:hover,.control-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    main{max-width:1240px;margin:0 auto;padding:28px 18px 40px}
+    section{display:none}
+    section.active{display:block}
+    .section-intro{margin:4px 0 20px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+    .pillar{cursor:pointer;text-align:left;display:block;width:100%;padding:22px;transition:.2s ease}
+    .pillar:hover,.pillar.selected{transform:translateY(-3px);border-color:var(--brand)}
+    .icon-badge{width:68px;height:68px;border-radius:18px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);margin-bottom:14px;color:var(--brand)}
+    .icon-badge svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .pillar h3,.detail h2{margin:0 0 6px;line-height:1.25}
+    .year{font-weight:700;color:var(--brand-2);margin-bottom:8px}
+    .muted{color:var(--muted)}
+    .detail{margin-top:20px}
+    .detail-header{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+    .detail-header .icon-badge{margin:0;flex-shrink:0}
+    .detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+    .fact{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px}
+    .fact h3{margin:0 0 8px;font-size:17px}
+    .scroll{overflow:auto}
+    table{border-collapse:collapse;width:100%;background:var(--surface);border-radius:16px;overflow:hidden}
+    th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:#edf3f8;font-size:15px}
+    details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+    summary{cursor:pointer;font-weight:700}
+    label{display:block;font-weight:600;margin:12px 0 8px}
+    input,select{width:100%;max-width:320px;padding:10px 12px;border-radius:10px;border:1px solid #bcc8d2;background:#fff;color:var(--text)}
+    .result-box{margin-top:18px;padding:18px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+    .progress{height:10px;background:#dce4eb;border-radius:999px;overflow:hidden;margin:10px 0 16px}
+    .progress span{display:block;height:100%;width:0;background:var(--brand);transition:width .25s ease}
+    .quiz-top{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+    .quiz-top .small{font-size:14px;color:var(--muted)}
+    .answers{display:grid;gap:10px;margin-top:14px}
+    .answer{display:block;width:100%;text-align:left;padding:14px;border-radius:12px}
+    .answer:hover{border-color:var(--brand)}
+    .answer.correct{background:var(--ok);color:var(--ok-text);border-color:#b7e2c6}
+    .answer.wrong{background:var(--bad);color:var(--bad-text);border-color:#f0c0c0}
+    .feedback{min-height:24px;font-weight:700;margin:12px 0 16px}
+    .review details{background:var(--surface-2)}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:14px}
+    footer{text-align:center;color:var(--muted);padding:24px 18px 38px}
+    .print-note{font-size:14px;color:var(--muted)}
+    @media (max-width:720px){main{padding-inline:14px}.detail-header{align-items:flex-start}.quiz-top{display:block}}
+    @media print{nav,.control-btn,footer{display:none}.card{box-shadow:none}section{display:block!important}body{background:#fff}.icon-badge{background:#fff}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Wirtschaft · Lernwebsite</div>
+  <h1>Die 5 Säulen der Sozialversicherung</h1>
+  <p>Eine sachliche, übersichtliche Lernseite für Unterricht, Prüfungsvorbereitung und Wiederholung. Mit Vergleichstabellen, Erklärungen, Rechenbeispiel und interaktivem Quiz.</p>
+</header>
+
+<nav id="nav"></nav>
+
+<main>
+  <section id="lernen" class="active">
+    <h2>Die fünf Zweige im Überblick</h2>
+    <p class="section-intro">Jeder Zweig schützt vor einem anderen Lebensrisiko. Klicke auf eine Versicherung, um die ausführliche Erklärung zu sehen.</p>
+    <div class="grid" id="pillars"></div>
+    <div class="card detail" id="detail"></div>
+
+    <h2 style="margin-top:28px">Vergleichstabelle</h2>
+    <div class="scroll">
+      <table id="overview"></table>
+    </div>
+  </section>
+
+  <section id="grundlagen">
+    <h2>Wichtige Grundlagen</h2>
+    <p class="section-intro">Diese Begriffe tauchen in Klassenarbeiten besonders häufig auf.</p>
+    <div id="terms"></div>
+    <div class="card">
+      <h3>Generationenvertrag einfach erklärt</h3>
+      <p>In der gesetzlichen Rentenversicherung werden die heutigen Renten überwiegend aus den laufenden Beiträgen der aktuellen Erwerbstätigen finanziert. Später finanziert die nächste Erwerbsgeneration wiederum die Renten der heute Arbeitenden. Dieses System nennt man <strong>Umlageverfahren</strong>.</p>
+      <p>Die Herausforderung besteht darin, dass einer wachsenden Zahl älterer Menschen relativ weniger Beitragszahler gegenüberstehen können. Dadurch gerät das System unter Druck.</p>
+    </div>
+  </section>
+
+  <section id="rechner">
+    <h2>Beitragsrechner Krankenversicherung</h2>
+    <p class="section-intro">Vereinfachtes Rechenbeispiel nach dem Unterrichtsmaterial 2026. Es dient zum Verstehen der Grundlogik, nicht als vollständige Lohnabrechnung.</p>
+    <div class="card">
+      <label for="salary">Monatsbrutto in Euro</label>
+      <input id="salary" type="number" min="0" step="0.01" value="7200" oninput="calc()">
+      <div class="result-box" id="result"></div>
+      <p class="print-note">Grundlage im Beispiel: allgemeiner GKV-Beitragssatz 14,6 % plus durchschnittlicher Zusatzbeitrag 2,9 % = 17,5 %. Beitragsbemessungsgrenze: 5.812,50 €.</p>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Prüfungstraining</h2>
+    <p class="section-intro">Trainiere Grundlagen, Versicherungsfälle und Rechenaufgaben. Nach jeder Antwort erhältst du sofort eine Erklärung.</p>
+    <div class="card">
+      <div class="quiz-top">
+        <div>
+          <label for="mode">Umfang</label>
+          <select id="mode" onchange="resetQuiz()">
+            <option value="10">10 Fragen</option>
+            <option value="20" selected>20 Fragen</option>
+            <option value="35">35 Fragen</option>
+            <option value="50">50 Fragen</option>
+          </select>
+        </div>
+        <div>
+          <button class="control-btn" onclick="resetQuiz()">Neu mischen</button>
+        </div>
+      </div>
+      <div id="score" class="small"></div>
+      <div class="progress"><span id="progress"></span></div>
+      <h3 id="question"></h3>
+      <div id="options" class="answers"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <button class="control-btn" id="next" onclick="nextQuestion()" hidden>Weiter</button>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+
+<footer>Sozialkompass · überarbeitet für einen sachlicheren Schul- und Unterrichtslook · offline nutzbar</footer>
+
+<script>
+const icons = [
+`<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 6.5-7 11-7 11Z"></path><path d="M8.5 12h7"></path><path d="M12 8.5v7"></path></svg>`,
+`<svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 2.8 7.3 8 9 5.2-1.7 8-4.5 8-9V6l-8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>`,
+`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M6 20c.8-3 3.1-5 6-5s5.2 2 6 5"></path><path d="M4 11h3"></path><path d="M17 11h3"></path></svg>`,
+`<svg viewBox="0 0 24 24"><path d="M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"></path><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path><path d="M4 12h16"></path></svg>`,
+`<svg viewBox="0 0 24 24"><path d="M7 19v-6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6"></path><path d="M9 11V8.5A2.5 2.5 0 0 1 11.5 6h1A2.5 2.5 0 0 1 15 8.5V11"></path><path d="M4 20h16"></path></svg>`
+];
+
+const data = [
+  {
+    name:"Krankenversicherung",
+    year:1883,
+    carrier:"Krankenkassen",
+    risk:"Krankheit, Vorsorge und medizinische Behandlung",
+    financing:"Arbeitgeber und Arbeitnehmer grundsätzlich gemeinsam",
+    services:"Arzt- und Zahnarztbehandlung, Arzneimittel, Krankenhausbehandlung, Krankengeld, Mutterschaftsleistungen, Familienversicherung",
+    explain:"Die Krankenversicherung übernimmt die Kosten vieler notwendiger medizinischer Leistungen. Sie soll Gesundheit erhalten, wiederherstellen und Krankheitskosten absichern.",
+    example:"Eine MFA erkrankt an einer Lungenentzündung und fällt länger aus. Die Behandlung übernimmt die Krankenkasse; nach der Entgeltfortzahlung kann unter Voraussetzungen Krankengeld folgen.",
+    note:"Wichtig: Die gesetzliche Krankenversicherung kann unter Umständen eine beitragsfreie Familienversicherung ermöglichen."
+  },
+  {
+    name:"Unfallversicherung",
+    year:1884,
+    carrier:"Berufsgenossenschaften und Unfallkassen",
+    risk:"Arbeitsunfall, Wegeunfall und Berufskrankheit",
+    financing:"Der Arbeitgeber trägt die Beiträge allein",
+    services:"Prävention, Heilbehandlung, Verletztengeld, Rehabilitation, Unfallrente, Hinterbliebenenleistungen",
+    explain:"Die Unfallversicherung schützt nicht bei jedem Unfall, sondern speziell bei versicherten beruflichen Risiken. Dazu zählen Unfälle bei der Arbeit, auf dem direkten Arbeitsweg und anerkannte Berufskrankheiten.",
+    example:"Ein Auszubildender verletzt sich an einer Maschine im Betrieb. Dann ist die Unfallversicherung vorrangig zuständig.",
+    note:"Wichtig: Ein privater Freizeitunfall fällt normalerweise nicht unter die gesetzliche Unfallversicherung."
+  },
+  {
+    name:"Rentenversicherung",
+    year:1889,
+    carrier:"Deutsche Rentenversicherung",
+    risk:"Alter, Erwerbsminderung und Tod",
+    financing:"Arbeitgeber und Arbeitnehmer; zusätzlich staatliche Mittel",
+    services:"Altersrente, Erwerbsminderungsrente, Reha, Witwen-/Witwerrente, Waisenrente",
+    explain:"Die Rentenversicherung soll das Einkommen im Alter sichern. Sie hilft außerdem, wenn Menschen aus gesundheitlichen Gründen nicht mehr oder nur eingeschränkt arbeiten können.",
+    example:"Nach einer schweren Erkrankung kann eine versicherte Person je nach Voraussetzungen Reha-Leistungen oder eine Erwerbsminderungsrente erhalten.",
+    note:"Wichtig: Der Generationenvertrag beschreibt das Umlageverfahren der gesetzlichen Rentenversicherung."
+  },
+  {
+    name:"Arbeitslosenversicherung",
+    year:1927,
+    carrier:"Bundesagentur für Arbeit",
+    risk:"Arbeitslosigkeit und Beschäftigungsrisiko",
+    financing:"Arbeitgeber und Arbeitnehmer grundsätzlich gemeinsam",
+    services:"Arbeitslosengeld, Vermittlung, Beratung, Weiterbildung, Kurzarbeitergeld",
+    explain:"Die Arbeitslosenversicherung soll Menschen vorübergehend absichern, wenn sie ihren Arbeitsplatz verlieren. Gleichzeitig soll sie die Rückkehr in Beschäftigung fördern.",
+    example:"Eine Praxis schließt und ein Arbeitnehmer verliert seine Stelle. Bei erfüllter Anwartschaft kann Arbeitslosengeld gezahlt werden.",
+    note:"Wichtig: Arbeitslosengeld ist eine Versicherungsleistung; Grundsicherung ist steuerfinanziert und bedarfsabhängig."
+  },
+  {
+    name:"Pflegeversicherung",
+    year:1995,
+    carrier:"Pflegekassen",
+    risk:"Pflegebedürftigkeit",
+    financing:"Arbeitgeber und Arbeitnehmer; je nach Fall gelten Sonderregeln",
+    services:"Pflegegeld, Pflegesachleistungen, häusliche Pflege, stationäre Pflege, Entlastungsleistungen",
+    explain:"Die Pflegeversicherung hilft Menschen, die wegen gesundheitlicher Einschränkungen dauerhaft auf Unterstützung angewiesen sind. Die Leistungen richten sich nach dem festgestellten Pflegegrad.",
+    example:"Eine ältere Person benötigt dauerhaft Hilfe beim Waschen, Anziehen und Essen. Nach Feststellung eines Pflegegrades kann die Pflegekasse Leistungen gewähren.",
+    note:"Wichtig: Die Pflegeversicherung ist eine Teilabsicherung und deckt nicht automatisch alle Kosten vollständig ab."
+  }
+];
+
+const terms = [
+  ["Pflichtversicherung","Bestimmte Personengruppen sind kraft Gesetzes versichert. Gerade Arbeitnehmer und Auszubildende sind in der Regel in mehreren Zweigen pflichtversichert."],
+  ["Solidaritätsprinzip","Die Beitragshöhe richtet sich im Grundsatz vor allem nach dem Einkommen. Die Leistungen hängen dagegen von den gesetzlichen Voraussetzungen und dem versicherten Bedarf ab."],
+  ["Selbstverwaltung","Die Träger der Sozialversicherung erfüllen gesetzlich übertragene Aufgaben eigenständig. Das bedeutet: Der Staat gibt den Rahmen vor, die konkrete Verwaltung erfolgt durch die Träger."],
+  ["Rechtsanspruch","Wenn die gesetzlichen Voraussetzungen erfüllt sind, besteht ein Anspruch auf die vorgesehene Leistung. Es handelt sich also nicht um eine freiwillige Gefälligkeit."],
+  ["Beitragsbemessungsgrenze (BBG)","Nur Einkommen bis zu dieser Grenze wird bei bestimmten Zweigen für die Beitragsberechnung herangezogen. Einkommen oberhalb der BBG erhöht den Beitrag nicht weiter."],
+  ["Versicherungspflichtgrenze (JAEG)","Diese Einkommensgrenze ist in der gesetzlichen Krankenversicherung wichtig für die Frage, ob ein Arbeitnehmer grundsätzlich pflichtversichert ist."],
+  ["Brutto und Netto","Brutto ist der Verdienst vor Abzügen. Netto ist der Betrag, der nach Steuern und Sozialabgaben tatsächlich ausgezahlt wird."]
+];
+
+const baseQuestions = [
+  ["Welche Versicherung ist bei einer normalen Krankheit vorrangig zuständig?", ["Krankenversicherung","Unfallversicherung","Pflegeversicherung"], 0, "Bei Krankheit ist grundsätzlich die Krankenversicherung zuständig."],
+  ["Welche Versicherung wird allein vom Arbeitgeber finanziert?", ["Rentenversicherung","Unfallversicherung","Arbeitslosenversicherung"], 1, "Die gesetzliche Unfallversicherung ist der wichtige Sonderfall: Sie wird vom Arbeitgeber finanziert."],
+  ["Wer ist Träger der Rentenversicherung?", ["Pflegekassen","Deutsche Rentenversicherung","Krankenkassen"], 1, "Träger ist die Deutsche Rentenversicherung."],
+  ["Ein Azubi verunglückt auf dem direkten Weg zur Arbeit. Welche Versicherung ist zuständig?", ["Unfallversicherung","Krankenversicherung","Arbeitslosenversicherung"], 0, "Ein Unfall auf dem direkten Arbeitsweg ist ein Wegeunfall und gehört zur Unfallversicherung."],
+  ["Welche Leistung gehört typischerweise zur Arbeitslosenversicherung?", ["Kurzarbeitergeld","Pflegegeld","Arzneimittel"], 0, "Kurzarbeitergeld gehört zur Arbeitslosenversicherung."],
+  ["Was bedeutet Beitragsbemessungsgrenze?", ["Einkommensgrenze für die Beitragsberechnung","Höchstalter für Rente","Pflegegradgrenze"], 0, "Nur Einkommen bis zur BBG wird für den Beitrag berücksichtigt."],
+  ["Was beschreibt der Generationenvertrag?", ["Nur private Altersvorsorge","Die Finanzierung laufender Renten durch laufende Beiträge der Erwerbstätigen","Die Finanzierung der Pflegeversicherung"], 1, "Der Generationenvertrag beschreibt das Umlageverfahren in der Rentenversicherung."],
+  ["Welche Versicherung wurde 1995 eingeführt?", ["Pflegeversicherung","Arbeitslosenversicherung","Rentenversicherung"], 0, "Die Pflegeversicherung gibt es seit 1995."],
+  ["Welche Aussage zu Arbeitslosengeld und Grundsicherung ist richtig?", ["Beides ist dasselbe","Arbeitslosengeld ist eine Versicherungsleistung, Grundsicherung ist steuerfinanziert und bedarfsabhängig","Beides wird aus Rentenbeiträgen bezahlt"], 1, "Arbeitslosengeld und Grundsicherung unterscheiden sich bei Finanzierung und Voraussetzungen."],
+  ["Welche Versicherung kann eine Waisenrente leisten?", ["Rentenversicherung","Pflegeversicherung","Krankenversicherung"], 0, "Waisenrenten gehören zur gesetzlichen Rentenversicherung."],
+  ["Welche Versicherung hilft bei Pflegebedürftigkeit?", ["Pflegeversicherung","Arbeitslosenversicherung","Unfallversicherung"], 0, "Pflegebedürftigkeit gehört zur Pflegeversicherung."],
+  ["Welche Versicherung schützt bei einer anerkannten Berufskrankheit?", ["Krankenversicherung","Unfallversicherung","Rentenversicherung"], 1, "Anerkannte Berufskrankheiten gehören zur gesetzlichen Unfallversicherung."],
+  ["Wann kommt Krankengeld typischerweise in Betracht?", ["Nach der Entgeltfortzahlung bei längerer Arbeitsunfähigkeit","Immer sofort ab dem ersten Krankheitstag","Erst nach einem Jahr"], 0, "Krankengeld kann nach der Entgeltfortzahlung des Arbeitgebers folgen."],
+  ["Was ist ein Rechtsanspruch?", ["Eine freiwillige Leistung ohne Regeln","Ein gesetzlich begründeter Anspruch bei erfüllten Voraussetzungen","Ein privater Vertrag mit der Krankenkasse"], 1, "Wer die Voraussetzungen erfüllt, kann die Leistung verlangen."],
+  ["Welche Aussage zur Pflegeversicherung ist richtig?", ["Sie deckt immer alle Kosten vollständig","Sie ist eine Teilabsicherung","Sie wird nur vom Arbeitgeber finanziert"], 1, "Die Pflegeversicherung ist nur eine Teilabsicherung."],
+  ["Wer ist Träger der Krankenversicherung?", ["Krankenkassen","Pflegekassen","Bundesagentur für Arbeit"], 0, "Träger sind die Krankenkassen."],
+  ["Wer ist Träger der Arbeitslosenversicherung?", ["Deutsche Rentenversicherung","Bundesagentur für Arbeit","Berufsgenossenschaften"], 1, "Träger ist die Bundesagentur für Arbeit."],
+  ["Was bedeutet Solidaritätsprinzip?", ["Alle erhalten exakt das zurück, was sie einzahlen","Beiträge richten sich vor allem nach dem Einkommen, Leistungen nach gesetzlichen Regeln und Bedarf","Nur Arbeitgeber zahlen ein"], 1, "Das Solidaritätsprinzip ist ein Grundgedanke der Sozialversicherung."],
+  ["Eine Person erreicht das Rentenalter. Welche Versicherung ist zuständig?", ["Rentenversicherung","Pflegeversicherung","Krankenversicherung"], 0, "Für die Altersrente ist die Rentenversicherung zuständig."],
+  ["Was ist Bruttolohn?", ["Auszahlungsbetrag nach Abzügen","Verdienst vor Abzügen","Nur die Steuerlast"], 1, "Brutto ist der Verdienst vor Abzügen."],
+  ["Welche Versicherung ist bei einer privaten Sportverletzung in erster Linie relevant?", ["Krankenversicherung","Unfallversicherung des Betriebs","Arbeitslosenversicherung"], 0, "Private Freizeitunfälle fallen nicht unter die gesetzliche Unfallversicherung des Betriebs."],
+  ["Welche Einrichtung ist typischer Träger der Unfallversicherung?", ["Berufsgenossenschaft","Jobcenter","Krankenkasse"], 0, "Berufsgenossenschaften und Unfallkassen tragen die Unfallversicherung."],
+  ["Welche Leistung gehört nicht zur Pflegeversicherung?", ["Pflegegeld","Pflegesachleistungen","Kurzarbeitergeld"], 2, "Kurzarbeitergeld gehört zur Arbeitslosenversicherung."],
+  ["Eine ältere Person benötigt Hilfe im Alltag. Worauf wird für Leistungen der Pflegeversicherung besonders geschaut?", ["Pflegegrad","Steuerklasse","Schulabschluss"], 0, "Für Leistungen der Pflegeversicherung ist der festgestellte Pflegegrad wichtig."],
+  ["Welche Aussage zur Selbstverwaltung ist richtig?", ["Die Träger erfüllen gesetzliche Aufgaben eigenständig","Jeder Versicherte entscheidet allein über Leistungen","Nur das Finanzamt verwaltet die Sozialversicherung"], 0, "Selbstverwaltung bedeutet eigenständige Aufgabenwahrnehmung im gesetzlichen Rahmen."],
+  ["Welche Versicherung ist für Weiterbildung und Vermittlung bei Arbeitslosigkeit wichtig?", ["Arbeitslosenversicherung","Rentenversicherung","Pflegeversicherung"], 0, "Beratung, Vermittlung und Weiterbildung gehören zur Arbeitslosenversicherung."],
+  ["Wie hoch ist bei 3.000 € Brutto und 17,5 % Gesamtbeitrag der Krankenversicherung der Gesamtbeitrag?", ["525 €","300 €","262,50 €"], 0, "3.000 € × 17,5 % = 525 € Gesamtbeitrag."],
+  ["Wie hoch ist bei hälftiger Aufteilung der Arbeitnehmeranteil aus 525 € Gesamtbeitrag?", ["175 €","262,50 €","525 €"], 1, "Die Hälfte von 525 € sind 262,50 €."],
+  ["Welche Bemessungsgrundlage gilt im Beispiel bei 7.200 € Brutto für die Krankenversicherung?", ["7.200 €","5.812,50 €","6.450 €"], 1, "Aufgrund der BBG werden nur 5.812,50 € berücksichtigt."],
+  ["Welche Versicherung kann eine Erwerbsminderungsrente leisten?", ["Rentenversicherung","Krankenversicherung","Arbeitslosenversicherung"], 0, "Die Erwerbsminderungsrente ist eine Leistung der Rentenversicherung."],
+  ["Was gehört typischerweise nicht zur Krankenversicherung?", ["Arzneimittel","Krankenhausbehandlung","Unfallrente"], 2, "Eine Unfallrente gehört zur Unfallversicherung."],
+  ["Welche Versicherung wurde 1883 eingeführt?", ["Krankenversicherung","Rentenversicherung","Arbeitslosenversicherung"], 0, "Die gesetzliche Krankenversicherung wurde 1883 eingeführt."],
+  ["Welche Versicherung wurde 1927 eingeführt?", ["Arbeitslosenversicherung","Pflegeversicherung","Unfallversicherung"], 0, "Die Arbeitslosenversicherung entstand 1927."],
+  ["Welche Versicherung wurde 1889 eingeführt?", ["Rentenversicherung","Krankenversicherung","Pflegeversicherung"], 0, "Die Rentenversicherung entstand 1889."],
+  ["Welche Versicherung wurde 1884 eingeführt?", ["Unfallversicherung","Krankenversicherung","Rentenversicherung"], 0, "Die Unfallversicherung folgte 1884."],
+  ["Eine MFA wird im Krankenhaus behandelt. Welche Versicherung übernimmt in der Regel die Behandlungskosten?", ["Krankenversicherung","Arbeitslosenversicherung","Pflegeversicherung"], 0, "Bei einer normalen Erkrankung übernimmt die Krankenversicherung die Behandlungskosten."],
+  ["Welche Leistung kann Hinterbliebene nach dem Tod eines versicherten Ehepartners absichern?", ["Pflegegeld","Witwen- oder Witwerrente","Kurzarbeitergeld"], 1, "Hinterbliebenenrenten sind Leistungen der Rentenversicherung."],
+  ["Welche Versicherung dient dem Schutz auf dem direkten Weg zur Arbeit?", ["Unfallversicherung","Krankenversicherung","Pflegeversicherung"], 0, "Der direkte Arbeitsweg ist in der gesetzlichen Unfallversicherung versichert."],
+  ["Was unterscheidet Versicherungspflichtgrenze und Beitragsbemessungsgrenze?", ["Beides ist identisch","Die Versicherungspflichtgrenze betrifft die Pflichtmitgliedschaft, die BBG die Beitragsberechnung","Die BBG gilt nur für die Pflegeversicherung"], 1, "Die JAEG betrifft die Versicherungspflicht, die BBG die Beitragsberechnung."],
+  ["Welche Versicherung finanziert unter anderem Reha und Altersrente?", ["Rentenversicherung","Arbeitslosenversicherung","Pflegeversicherung"], 0, "Reha und Altersrente gehören zur Rentenversicherung."],
+  ["Welche Versicherung unterstützt professionelle häusliche Pflege mit Pflegesachleistungen?", ["Pflegeversicherung","Krankenversicherung","Unfallversicherung"], 0, "Pflegesachleistungen gehören zur Pflegeversicherung."],
+  ["Welche Versicherung kann Verletztengeld zahlen?", ["Unfallversicherung","Arbeitslosenversicherung","Krankenversicherung"], 0, "Verletztengeld gehört zur Unfallversicherung."],
+  ["Welche Versicherung schützt vor dem Risiko der Arbeitslosigkeit?", ["Arbeitslosenversicherung","Rentenversicherung","Pflegeversicherung"], 0, "Sie soll Einkommensausfall bei Arbeitslosigkeit abfedern."],
+  ["Welche Versicherung ist keine Leistung für private Haushaltsunfälle?", ["Unfallversicherung des Betriebs","Krankenversicherung","—"], 0, "Private Haushaltsunfälle sind keine Fälle der betrieblichen Unfallversicherung."],
+  ["Wie viele Zweige der Sozialversicherung gibt es?", ["Drei","Fünf","Sieben"], 1, "Die gesetzliche Sozialversicherung besteht aus fünf Zweigen."],
+  ["Welche Aussage zu Leistungen ist richtig?", ["Leistungen hängen nie vom Gesetz ab","Leistungen richten sich nach gesetzlichen Voraussetzungen","Es gibt immer dieselbe Leistung für alle"], 1, "Leistungen setzen die jeweiligen gesetzlichen Voraussetzungen voraus."],
+  ["Was gehört typischerweise zur Prävention in der Unfallversicherung?", ["Verhütung von Arbeitsunfällen","Auszahlung von Steuerrückerstattungen","Festlegung von Pflegegraden"], 0, "Die Unfallversicherung soll Arbeitsunfälle und Berufskrankheiten möglichst verhindern."],
+  ["Welche Versicherung kann eine Familienversicherung anbieten?", ["Krankenversicherung","Arbeitslosenversicherung","Rentenversicherung"], 0, "Die beitragsfreie Familienversicherung ist ein Merkmal der gesetzlichen Krankenversicherung."],
+  ["Was ist die Bundesagentur für Arbeit?", ["Ein Träger der Arbeitslosenversicherung","Eine Pflegekasse","Eine Berufsgenossenschaft"], 0, "Die Bundesagentur für Arbeit ist der Träger der Arbeitslosenversicherung."],
+  ["Welche Aussage trifft auf die Sozialversicherung insgesamt zu?", ["Sie schützt vor typischen Lebensrisiken","Sie ist nur für Beamte da","Sie besteht nur aus privater Vorsorge"], 0, "Sie soll Menschen vor wirtschaftlichen Folgen typischer Lebensrisiken schützen."],
+  ["Welche Versicherung ist für häusliche und stationäre Pflegeleistungen wichtig?", ["Pflegeversicherung","Rentenversicherung","Arbeitslosenversicherung"], 0, "Leistungen der häuslichen und stationären Pflege gehören zur Pflegeversicherung."]
+];
+
+const $ = id => document.getElementById(id);
+const tabs = [
+  ["lernen","Die 5 Säulen"],
+  ["grundlagen","Grundlagen"],
+  ["rechner","Rechnen"],
+  ["quiz","Quiz"]
+];
+
+$('nav').innerHTML = tabs.map(([id,label],i)=>`<button class="${i===0?'active':''}" onclick="showTab('${id}',this)">${label}</button>`).join('');
+function showTab(id,btn){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  $(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function pillarCard(item,index){
+  return `
+    <button class="pillar card ${index===0?'selected':''}" onclick="showDetail(${index})" aria-pressed="${index===0?'true':'false'}">
+      <div class="icon-badge">${icons[index]}</div>
+      <h3>${item.name}</h3>
+      <div class="year">seit ${item.year}</div>
+      <div class="muted">${item.risk}</div>
+    </button>`;
+}
+$('pillars').innerHTML = data.map(pillarCard).join('');
+
+function showDetail(i){
+  const item = data[i];
+  document.querySelectorAll('.pillar').forEach((el,idx)=>{
+    el.classList.toggle('selected',idx===i);
+    el.setAttribute('aria-pressed', idx===i ? 'true' : 'false');
+  });
+  $('detail').innerHTML = `
+    <div class="detail-header">
+      <div class="icon-badge">${icons[i]}</div>
+      <div>
+        <h2>${item.name}</h2>
+        <div class="muted">Einführung ${item.year} · Träger: ${item.carrier}</div>
+      </div>
+    </div>
+    <p>${item.explain}</p>
+    <div class="detail-grid">
+      <div class="fact"><h3>Wovor schützt sie?</h3><p>${item.risk}</p></div>
+      <div class="fact"><h3>Finanzierung</h3><p>${item.financing}</p></div>
+      <div class="fact"><h3>Typische Leistungen</h3><p>${item.services}</p></div>
+      <div class="fact"><h3>Beispiel aus dem Alltag</h3><p>${item.example}</p></div>
+    </div>
+    <div class="fact" style="margin-top:14px"><h3>Merke</h3><p>${item.note}</p></div>`;
+}
+showDetail(0);
+
+$('overview').innerHTML = `
+  <tr>
+    <th>Versicherung</th>
+    <th>Träger</th>
+    <th>Schutzbereich</th>
+    <th>Finanzierung</th>
+  </tr>` + data.map(d => `
+  <tr>
+    <td>${d.name}</td>
+    <td>${d.carrier}</td>
+    <td>${d.risk}</td>
+    <td>${d.financing}</td>
+  </tr>`).join('');
+
+$('terms').innerHTML = terms.map(([title,text]) => `<details><summary>${title}</summary><p>${text}</p></details>`).join('');
+
+function money(v){
+  return v.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+}
+function calc(){
+  const salary = Math.max(0, Number($('salary').value)||0);
+  const bbg = 5812.50;
+  const beitragspflichtig = Math.min(salary, bbg);
+  const gesamt = beitragspflichtig * 0.175;
+  const haelfte = gesamt / 2;
+  $('result').innerHTML = `
+    <p><strong>Beitragspflichtiges Einkommen:</strong> ${money(beitragspflichtig)}</p>
+    <p><strong>Gesamtbeitrag Krankenversicherung:</strong> ${money(gesamt)}</p>
+    <p><strong>Arbeitnehmeranteil:</strong> ${money(haelfte)}</p>
+    <p><strong>Arbeitgeberanteil:</strong> ${money(haelfte)}</p>
+    <div class="legend">
+      <span>BBG: 5.812,50 €</span>
+      <span>Gesamtbeitragssatz: 17,5 %</span>
+      <span>hälftige Verteilung im Beispiel</span>
+    </div>`;
+}
+calc();
+
+function shuffle(arr){
+  const copy = arr.slice();
+  for(let i=copy.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let activeQuestions = [];
+let position = 0;
+let points = 0;
+let locked = false;
+let mistakes = [];
+
+function renderQuestion(){
+  $('review').innerHTML = '';
+  $('score').textContent = `${position} von ${activeQuestions.length} bearbeitet · ${points} richtig`;
+  $('progress').style.width = `${(position / activeQuestions.length) * 100}%`;
+  $('feedback').textContent = '';
+  $('next').hidden = true;
+  locked = false;
+
+  if(position >= activeQuestions.length){
+    const percent = Math.round((points / activeQuestions.length) * 100);
+    $('question').textContent = `Ergebnis: ${points} von ${activeQuestions.length} Punkten (${percent} %)`;
+    $('options').innerHTML = '';
+    $('feedback').textContent = percent >= 80 ? 'Sehr gut! Du bist für das Thema schon sicher.' : 'Gut trainiert. Gehe die Fehlerübersicht noch einmal durch.';
+    $('review').innerHTML = mistakes.length
+      ? `<h3>Falsch beantwortete Fragen</h3>${mistakes.map(m => `<details><summary>${m.q}</summary><p><strong>Richtige Antwort:</strong> ${m.correct}</p><p>${m.expl}</p></details>`).join('')}`
+      : '<h3>Perfekt</h3><p>Du hast alle Fragen richtig beantwortet.</p>';
+    return;
+  }
+
+  const q = activeQuestions[position];
+  $('question').textContent = q[0];
+  $('options').innerHTML = q[1].map((answer,idx)=>`<button class="answer" onclick="chooseAnswer(${idx})">${answer}</button>`).join('');
+}
+
+function chooseAnswer(index){
+  if(locked) return;
+  locked = true;
+  const q = activeQuestions[position];
+  const correctIndex = q[2];
+  const explanation = q[3];
+  const buttons = [...$('options').children];
+  buttons.forEach(btn=>btn.disabled=true);
+  buttons[correctIndex].classList.add('correct');
+
+  if(index === correctIndex){
+    points++;
+    $('feedback').textContent = 'Richtig. ' + explanation;
+  } else {
+    buttons[index].classList.add('wrong');
+    $('feedback').textContent = 'Nicht ganz. ' + explanation;
+    mistakes.push({ q:q[0], correct:q[1][correctIndex], expl:explanation });
+  }
+  $('next').hidden = false;
+}
+
+function nextQuestion(){
+  if(!locked) return;
+  position++;
+  renderQuestion();
+}
+
+function resetQuiz(){
+  const amount = Number($('mode').value);
+  activeQuestions = shuffle(baseQuestions).slice(0, amount);
+  position = 0;
+  points = 0;
+  mistakes = [];
+  renderQuestion();
+}
+resetQuiz();
+</script>
+</body>
+</html>
